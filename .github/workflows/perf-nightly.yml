@@ -1,0 +1,32 @@
+name: Nightly Multi-Service Performance Suite
+
+on:
+  schedule:
+    - cron: '0 19 * * *' # 02:00 AM ICT (UTC+7)
+  workflow_dispatch:
+
+jobs:
+  multi-service-matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: rapdem-api
+            env: staging
+            profile: load
+            skip-media: true
+          # Thêm các service khác vào đây để chạy song song mỗi đêm:
+          # - service: auth-service
+          #   env: staging
+          #   profile: load
+          #   skip-media: false
+    uses: ./.github/workflows/reusable-k6-perf.yml
+    with:
+      service: ${{ matrix.service }}
+      env: ${{ matrix.env }}
+      profile: ${{ matrix.profile }}
+      enable-new-relic: true
+      skip-media: ${{ matrix.skip-media }}
+    secrets:
+      NEW_RELIC_LICENSE_KEY: ${{ secrets.NEW_RELIC_LICENSE_KEY }}
+      SERVICE_API_TOKEN: ${{ secrets.SERVICE_API_TOKEN }}

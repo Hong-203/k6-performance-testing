@@ -1,0 +1,57 @@
+name: Manual Performance Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      service:
+        description: 'Service to test'
+        required: true
+        default: 'rapdem-api'
+        type: choice
+        options:
+          - rapdem-api
+          - _template
+      env:
+        description: 'Target environment'
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - dev
+          - staging
+          - uat
+      profile:
+        description: 'Load profile'
+        required: true
+        default: 'smoke'
+        type: choice
+        options:
+          - vu1
+          - smoke
+          - load
+          - stress
+          - spike
+          - soak
+      enable-new-relic:
+        description: 'Stream metrics to New Relic via OTLP'
+        required: false
+        default: false
+        type: boolean
+      skip-media:
+        description: 'Skip heavy media segments (API-only load)'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  run-selected-service:
+    uses: ./.github/workflows/reusable-k6-perf.yml
+    with:
+      service: ${{ inputs.service }}
+      env: ${{ inputs.env }}
+      profile: ${{ inputs.profile }}
+      enable-new-relic: ${{ inputs.enable-new-relic }}
+      skip-media: ${{ inputs.skip-media }}
+    secrets:
+      NEW_RELIC_LICENSE_KEY: ${{ secrets.NEW_RELIC_LICENSE_KEY }}
+      SERVICE_API_TOKEN: ${{ secrets.SERVICE_API_TOKEN }}

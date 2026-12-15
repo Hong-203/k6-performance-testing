@@ -1,0 +1,19 @@
+{
+  "name": "k6-performance-testing",
+  "version": "1.0.0",
+  "description": "Scalable multi-service performance testing framework with Grafana k6, TypeScript, GitHub Actions, and New Relic OTLP integration",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "new-service": "node scripts/new-service.mjs",
+    "test:rapdem:vu1": "k6 run -e ENV=dev -e PROFILE=vu1 services/rapdem-api/scenarios/main.test.ts",
+    "test:rapdem:smoke": "k6 run -e ENV=dev -e PROFILE=smoke services/rapdem-api/scenarios/main.test.ts",
+    "test:rapdem:load": "k6 run -e ENV=dev -e PROFILE=load services/rapdem-api/scenarios/main.test.ts",
+    "test:template:smoke": "k6 run -e ENV=dev -e PROFILE=smoke services/_template/scenarios/main.test.ts"
+  },
+  "devDependencies": {
+    "@types/k6": "^0.54.0",
+    "typescript": "^5.7.2"
+  }
+}
