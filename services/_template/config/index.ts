@@ -4,6 +4,7 @@ export const templateServiceDef: ServiceDefinition = {
   name: 'sample-service',
   description: 'Template service definition — copy and customize for each new microservice',
   defaultEnv: 'dev',
+  flows: ['sample'],
   thresholds: {
     http_req_failed: ['rate<0.01'],
     'http_req_duration{kind:api}': ['p(95)<500'],

@@ -9,7 +9,8 @@ Hãy cập nhật và nâng cấp kịch bản kiểm thử hiệu năng cho ser
 - **Service mục tiêu**: `services/[tên-service-hiện-tại]/`
 - **Loại thay đổi** *(giữ lại những mục bạn cần)*:
   1. **Thay đổi / Bổ sung API**:
-     - Tài liệu OpenAPI mới (nếu có): `@[đường-dẫn-openapi-mới.json]`
+     - Tài liệu OpenAPI mới trong `resources/openapi/` (nếu có): `@[resources/openapi/ten-file-moi.json]`
+     - Tài liệu bổ sung trong `resources/postman/` hoặc `resources/samples/` (nếu có): `[đường dẫn hoặc "không có"]`
      - Endpoint mới cần thêm: `[ví dụ: POST /orders/{id}/cancel -> 200]`
      - Endpoint đổi đường dẫn / payload / validation: `[ví dụ: /ad-events đổi thành /ads/events; payload thêm trường campaignId]`
      - Endpoint đã bỏ (cần xóa khỏi flow): `[ví dụ: GET /old-endpoint]`
@@ -30,6 +31,7 @@ Hãy cập nhật và nâng cấp kịch bản kiểm thử hiệu năng cho ser
 2. Đảm bảo tuân thủ chuẩn framework:
    - Mọi HTTP call dùng `HttpClient` trong `core/clients/http-client.ts`.
    - `tagName` giữ dạng template chuẩn hóa (không chứa ID động), phân loại rõ `kind` (`api` / `media` / `auth`), bật `expectedRateLimit: true` cho API có giới hạn tần suất `429`.
+   - Cập nhật mảng `flows: [...]` trong `services/[tên-service-hiện-tại]/config/index.ts` khớp với mọi `flow` mới/sửa để báo cáo HTML tự động vẽ biểu đồ và thống kê `< 200ms` theo từng flow.
    - Không hardcode secrets/tokens vào git (đọc qua `__ENV`).
    - Dữ liệu lớn nạp qua `SharedArray` (`createSharedJson` / `createSharedCsv`).
 3. Nếu thay đổi tên service, env mới hoặc cách chạy CI, kiểm tra đồng bộ lại `.github/workflows/perf-manual.yml` và `.github/workflows/perf-nightly.yml`.

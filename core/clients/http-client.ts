@@ -73,11 +73,14 @@ export class HttpClient {
     res: RefinedResponse<RT>,
     opts: RequestOptions
   ): RefinedResponse<RT> {
-    const metricTags = {
+    const metricTags: Record<string, string> = {
       service: this.cfg.service,
       env: this.cfg.env,
       name: opts.tagName,
     };
+    if (opts.flow) {
+      metricTags.flow = opts.flow;
+    }
     recordServerTiming(res, metricTags);
     track429(res, metricTags);
 

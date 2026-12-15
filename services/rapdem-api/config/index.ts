@@ -4,6 +4,7 @@ export const rapdemServiceDef: ServiceDefinition = {
   name: 'rapdem-api',
   description: 'Web xem phim Rạp Đêm (Hệ thống, Phim + HLS, Bình luận, Quảng cáo)',
   defaultEnv: 'dev',
+  flows: ['system-home', 'ads', 'movies-search', 'movie-detail', 'comments', 'hls-stream'],
   thresholds: {
     http_req_failed: ['rate<0.01'],
     'http_req_duration{kind:api}': ['p(95)<500'],

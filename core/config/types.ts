@@ -46,6 +46,8 @@ export interface ServiceDefinition {
   defaultEnv?: EnvName;
   envs: Partial<Record<EnvName, ServiceEnvConfig>>;
   thresholds?: Record<string, string[]>;
+  /** Danh sách tên flow để tự động tách số liệu độ trễ từng chức năng trên báo cáo HTML */
+  flows?: string[];
 }
 
 export interface ResolvedConfig {
@@ -59,6 +61,7 @@ export interface ResolvedConfig {
   auth: AuthConfig;
   stages: Stage[];
   thresholds: Record<string, string[]>;
+  flows: string[];
   tags: Record<string, string>;
   custom: Record<string, unknown>;
   skipMedia: boolean;

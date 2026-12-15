@@ -8,9 +8,10 @@ Hãy onboard một service mới vào framework kiểm thử hiệu năng `k6-pe
 ### 1. Thông tin hệ thống cần Onboard
 - **Tên service (`kebab-case`)**: `[ví dụ: order-service]`
 - **Mô tả ngắn**: `[ví dụ: API quản lý đơn hàng và thanh toán]`
-- **Tài liệu API đầu vào**:
-  - File OpenAPI / Swagger (nếu có): `@[đường-dẫn-file-openapi.json]`
-  - Hoặc danh sách API cần test (Method, Path, Query/Body, Status kỳ vọng, Ghi chú rate-limit nếu có):
+- **Tài liệu API đầu vào** *(đặt file đặc tả vào thư mục `resources/` trước khi chạy)*:
+  - File OpenAPI / Swagger trong `resources/openapi/` (nếu có): `@[resources/openapi/ten-file.json]` *(ví dụ: `resources/openapi/openapi_rapdem.json`)*
+  - Tài liệu bổ sung trong `resources/postman/` hoặc `resources/samples/` (nếu có): `[đường dẫn hoặc "không có"]`
+  - Hoặc liệt kê thủ công danh sách API cần test (Method, Path, Query/Body, Status kỳ vọng, Ghi chú rate-limit nếu có):
     1. `[GET /orders?page=1&limit=20 -> 200]`
     2. `[GET /orders/{id} -> 200]`
     3. `[POST /orders -> 201 (có rate-limit 429 hoặc tạo dữ liệu test)]`
@@ -34,12 +35,13 @@ Hãy onboard một service mới vào framework kiểm thử hiệu năng `k6-pe
 ---
 
 ### 2. Yêu cầu kỹ thuật bắt buộc
-1. **Không sửa code trong `core/`** trừ khi thật sự thiếu tính năng dùng chung (nếu cần, giải thích rõ trước).
-2. Có thể chạy `node scripts/new-service.mjs --name <service> ...` để dựng khung ban đầu từ `services/_template/` (hoặc tạo đầy đủ cấu trúc chuẩn):
-   - `services/<service>/config/index.ts`: Khai báo `ServiceDefinition` đầy đủ `envs`, `thresholds`, `auth`, `custom`. **Tuyệt đối không hardcode secret/password/token thật vào file** (dùng `__ENV` hoặc `tokenEnv`).
+1. **Đọc tài nguyên đầu vào trong `resources/` trước** (OpenAPI JSON/YAML tại `resources/openapi/`, Postman tại `resources/postman/`, payload mẫu tại `resources/samples/`) để trích xuất chính xác path, method, schema, header, rate-limit và status code.
+2. **Không sửa code trong `core/`** trừ khi thật sự thiếu tính năng dùng chung (nếu cần, giải thích rõ trước).
+3. Có thể chạy `node scripts/new-service.mjs --name <service> --openapi resources/openapi/<file>.json` để dựng khung ban đầu từ `services/_template/` (hoặc tạo đầy đủ cấu trúc chuẩn):
+   - `services/<service>/config/index.ts`: Khai báo `ServiceDefinition` đầy đủ `envs`, `flows` (liệt kê tất cả tên `flow` dùng trong `HttpClient` để báo cáo HTML tự động tách bảng độ trễ & đánh giá `< 200ms` theo từng chức năng), `thresholds`, `auth`, `custom`. **Tuyệt đối không hardcode secret/password/token thật vào file** (dùng `__ENV` hoặc `tokenEnv`).
    - `services/<service>/data/*.json` (hoặc `.csv`): Nạp qua `createSharedJson` / `createSharedCsv` (`SharedArray`) ở init context bằng `open('../data/...')`.
-   - `services/<service>/flows/*.flow.ts`: Mọi request đi qua `HttpClient` (`core/clients/http-client.ts`), bắt buộc gắn `tagName` đã chuẩn hóa (ví dụ `GET /orders/{id}`, **không** đưa ID động vào `tagName`), đặt đúng `flow`, `kind`, `expectedRateLimit` (nếu có 429) và `absolutePath` (nếu không đi qua `apiPrefix`).
-   - `services/<service>/scenarios/main.test.ts`: Hỗ trợ chạy theo `ENV` & `PROFILE` (`vu1`, `smoke`, `load`, `stress`, `spike`, `soak`), gắn `resolveSetupAuth` trong `setup()` và `buildSummaryHandler(cfg)` cho `handleSummary`.
+   - `services/<service>/flows/*.flow.ts`: Mọi request đi qua `HttpClient` (`core/clients/http-client.ts`), bắt buộc gắn `tagName` đã chuẩn hóa (ví dụ `GET /orders/{id}`, **không** đưa ID động vào `tagName`), đặt đúng `flow` (khớp với mảng `flows` trong `config/index.ts`), `kind`, `expectedRateLimit` (nếu có 429) và `absolutePath` (nếu không đi qua `apiPrefix`).
+   - `services/<service>/scenarios/main.test.ts`: Hỗ trợ chạy theo `ENV` & `PROFILE` (`vu1`, `smoke`, `load`, `stress`, `spike`, `soak`), gắn `resolveSetupAuth` trong `setup()` và `buildSummaryHandler(cfg)` cho `handleSummary` (tự động xuất file HTML tiếng Việt riêng biệt theo timestamp + biểu đồ SVG + đánh giá `< 200ms`).
 3. Cập nhật đăng ký service mới vào:
    - `package.json` (thêm script `test:<short-name>:smoke` nếu phù hợp).
    - `.github/workflows/perf-manual.yml` (thêm vào dropdown `options` của `service`).

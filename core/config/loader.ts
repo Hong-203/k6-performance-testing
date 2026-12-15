@@ -30,10 +30,19 @@ export function resolveServiceConfig(def: ServiceDefinition): ResolvedConfig {
   const apiBaseUrl = `${baseUrl}${apiPrefix}`;
 
   const stages = resolveStages(profile, envCfg.profiles);
+  const flows = def.flows || [];
   const thresholds: Record<string, string[]> = {
     ...DEFAULT_THRESHOLDS,
     ...(def.thresholds || {}),
   };
+
+  // Đăng ký ngưỡng telemetry mềm (60s) để k6 tự tách sub-metric cho từng flow trong handleSummary
+  for (const flow of flows) {
+    const durKey = `http_req_duration{flow:${flow}}`;
+    const appKey = `backend_app_dur{flow:${flow}}`;
+    if (!thresholds[durKey]) thresholds[durKey] = ['p(95)<60000'];
+    if (!thresholds[appKey]) thresholds[appKey] = ['p(95)<60000'];
+  }
 
   const tags: Record<string, string> = {
     service: def.name,
@@ -64,6 +73,7 @@ export function resolveServiceConfig(def: ServiceDefinition): ResolvedConfig {
     auth: envCfg.auth || { type: 'none' },
     stages,
     thresholds,
+    flows,
     tags,
     custom: envCfg.custom || {},
     skipMedia: String(__ENV.SKIP_MEDIA || __ENV.SKIP_SEGMENTS || 'false').toLowerCase() === 'true',

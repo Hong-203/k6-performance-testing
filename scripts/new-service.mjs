@@ -32,7 +32,7 @@ Usage:
 
 Example:
   npm run new-service -- --name auth-service --base-url https://dev-auth.example.com --api-prefix /api/v1
-  npm run new-service -- --name billing-api --openapi ./specs/billing.json
+  npm run new-service -- --name billing-api --openapi resources/openapi/openapi_billing.json
 `);
   process.exit(args.help ? 0 : 1);
 }
@@ -87,6 +87,7 @@ export const ${varName}: ServiceDefinition = {
   name: '${serviceName}',
   description: 'Performance suite for ${serviceName}',
   defaultEnv: 'dev',
+  flows: ['sample'],
   thresholds: {
     http_req_failed: ['rate<0.01'],
     'http_req_duration{kind:api}': ['p(95)<500'],

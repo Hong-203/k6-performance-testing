@@ -1,7 +1,15 @@
 import { ResolvedConfig } from '../config/types.ts';
 import { renderHtmlReport } from './html-template.ts';
 
-function formatSummaryLine(data: any, cfg: ResolvedConfig): string {
+function formatTimestampCompact(d: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return (
+    `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-` +
+    `${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`
+  );
+}
+
+function formatSummaryLine(data: any, cfg: ResolvedConfig, htmlPath: string): string {
   const m = data?.metrics || {};
   const reqs = m.http_reqs?.values?.count ?? 0;
   const rps = (m.http_reqs?.values?.rate ?? 0).toFixed(2);
@@ -17,6 +25,7 @@ function formatSummaryLine(data: any, cfg: ResolvedConfig): string {
     `==================== [${cfg.service} | env=${cfg.env} | profile=${cfg.profile}] ====================`,
     `Requests : ${reqs} (${rps} req/s) | Errors: ${errPct}% | Checks: ${chkPct}% | 429: ${r429}`,
     `Latency  : API p95=${(apiP95 ?? allP95 ?? 0).toFixed(1)}ms | All p95=${(allP95 ?? 0).toFixed(1)}ms | Backend p95=${(beP95 ?? 0).toFixed(1)}ms`,
+    `HTML     : ${htmlPath}`,
     '========================================================================================',
     '',
   ].join('\n');
@@ -24,21 +33,38 @@ function formatSummaryLine(data: any, cfg: ResolvedConfig): string {
 
 export function buildSummaryHandler(cfg: ResolvedConfig) {
   return function handleSummary(data: any): Record<string, string> {
-    const baseName = `${cfg.service}-${cfg.env}-${cfg.profile}`;
-    const jsonPath = __ENV.SUMMARY_JSON_PATH || `reports/${baseName}-summary.json`;
-    const htmlPath = __ENV.SUMMARY_HTML_PATH || `reports/${baseName}-report.html`;
+    const now = new Date();
+    const stamp = formatTimestampCompact(now);
+    const basePrefix = `${cfg.service}-${cfg.env}-${cfg.profile}`;
+    const uniqueName = `${basePrefix}-${stamp}`;
+
+    const jsonPath = __ENV.SUMMARY_JSON_PATH || `reports/${uniqueName}-summary.json`;
+    const htmlPath = __ENV.SUMMARY_HTML_PATH || `reports/${uniqueName}-report.html`;
+    const latestHtmlPath = `reports/${basePrefix}-latest-report.html`;
+
+    const targetVUs = Math.max(...cfg.stages.map((s) => s.target || 0), 1);
 
     const html = renderHtmlReport(data, {
       service: cfg.service,
       env: cfg.env,
       profile: cfg.profile,
-      generatedAt: new Date().toISOString(),
+      baseUrl: cfg.baseUrl,
+      targetVUs,
+      flows: cfg.flows,
+      generatedAt: now.toISOString(),
     });
 
-    return {
-      stdout: formatSummaryLine(data, cfg),
-      [jsonPath]: JSON.stringify(data, null, 2),
+    const jsonStr = JSON.stringify(data, null, 2);
+    const outputs: Record<string, string> = {
+      stdout: formatSummaryLine(data, cfg, htmlPath),
+      [jsonPath]: jsonStr,
       [htmlPath]: html,
     };
+
+    if (!__ENV.SUMMARY_HTML_PATH) {
+      outputs[latestHtmlPath] = html;
+    }
+
+    return outputs;
   };
 }

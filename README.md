@@ -41,8 +41,13 @@ k6-performance-testing/
 │       ├── data/                     # Test data JSON/CSV
 │       ├── flows/                    # Các luồng nghiệp vụ tách nhỏ
 │       └── scenarios/main.test.ts    # Entry point chạy k6 của service
+├── resources/                        # Tài nguyên đầu vào (OpenAPI JSON, Postman, sample payloads)
+│   ├── openapi/                      # Đặt file OpenAPI/Swagger tại đây (vd: openapi_rapdem.json)
+│   ├── postman/                      # Export Postman Collection (nếu có)
+│   └── samples/                      # Payload mẫu / CSV gốc / tài liệu tham chiếu
 ├── scripts/new-service.mjs           # CLI sinh service mới (hỗ trợ đọc OpenAPI JSON)
 ├── docs/                             # Bộ tài liệu kiến trúc, flow & hướng dẫn chi tiết
+├── prompts/                          # Prompt mẫu để AI Agent onboard / update service
 ├── reports/                          # Output HTML & JSON sau mỗi lần chạy (gitignored)
 ├── package.json
 └── tsconfig.json

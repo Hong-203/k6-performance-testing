@@ -94,7 +94,11 @@ k6 run -e ENV=dev -e BASE_URL=https://pr-123.order.company.com -e VUS=20 -e DURA
 
 ---
 
-## 3. Quy trình 5 bước để thêm một Service mới
+## 3. Quy trình 6 bước để thêm một Service mới
+
+### Bước 0: Đặt tài liệu API / Tài nguyên đầu vào vào `resources/` *(khuyên làm)*
+- Copy file đặc tả OpenAPI/Swagger (JSON/YAML) vào `resources/openapi/` (ví dụ `resources/openapi/openapi_order-service.json`, giống mẫu `resources/openapi/openapi_rapdem.json`).
+- Nếu có Postman Collection hoặc file payload/CSV gốc, đặt tương ứng vào `resources/postman/` hoặc `resources/samples/` (xem quy ước tại [resources/README.md](../resources/README.md)).
 
 ### Bước 1: Sinh khung thư mục tự động bằng CLI
 Chạy tại thư mục gốc `k6-performance-testing`:
@@ -102,8 +106,8 @@ Chạy tại thư mục gốc `k6-performance-testing`:
 # Tạo từ template chuẩn
 npm run new-service -- --name order-service --base-url https://dev-order.company.com --api-prefix /api/v1
 
-# Hoặc truyền kèm file OpenAPI JSON để trích sẵn danh sách endpoint public vào data/
-npm run new-service -- --name billing-api --openapi ./specs/billing-openapi.json
+# Hoặc đọc trực tiếp file OpenAPI trong resources/openapi/ để trích sẵn danh sách endpoint public
+npm run new-service -- --name order-service --openapi resources/openapi/openapi_order-service.json
 ```
 *(Lệnh trên sẽ tạo đủ `services/order-service/` với `config/index.ts`, `data/`, `flows/`, `scenarios/main.test.ts`).*
 
