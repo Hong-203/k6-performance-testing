@@ -9,6 +9,11 @@ export const DEFAULT_LOAD_PROFILES: Record<ProfileName, Stage[]> = {
   smoke: [
     { duration: '25s', target: 3 },
   ],
+  load5: [
+    { duration: '15s', target: 5 },
+    { duration: '2m', target: 5 },
+    { duration: '10s', target: 0 },
+  ],
   load: [
     { duration: '1m', target: 30 },
     { duration: '3m', target: 30 },
@@ -18,6 +23,11 @@ export const DEFAULT_LOAD_PROFILES: Record<ProfileName, Stage[]> = {
     { duration: '1m', target: 30 },
     { duration: '3m', target: 30 },
     { duration: '30s', target: 0 },
+  ],
+  load50: [
+    { duration: '30s', target: 50 },
+    { duration: '2m30s', target: 50 },
+    { duration: '20s', target: 0 },
   ],
   load100: [
     { duration: '1m', target: 100 },

@@ -1,0 +1,515 @@
+{
+  "root_group": {
+    "checks": [],
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+      {
+        "checks": [
+          {
+            "name": "admin auth/me 200",
+            "path": "::04. Quan tri - Xac thuc phien::admin auth/me 200",
+            "id": "b48fc99a8b24ab1f5113df9dd76edc58",
+            "passes": 15,
+            "fails": 0
+          }
+        ],
+        "name": "04. Quan tri - Xac thuc phien",
+        "path": "::04. Quan tri - Xac thuc phien",
+        "id": "2a5ff662c074ea53efd66a21a5485865",
+        "groups": []
+      },
+      {
+        "groups": [],
+        "checks": [
+          {
+            "name": "admin content/meta 200",
+            "path": "::05. Quan tri Phim - Doc danh sach & chi tiet::admin content/meta 200",
+            "id": "c9e57acfd09fb24ab007d9e823048d93",
+            "passes": 15,
+            "fails": 0
+          },
+          {
+            "name": "admin content/movies 200",
+            "path": "::05. Quan tri Phim - Doc danh sach & chi tiet::admin content/movies 200",
+            "id": "feb39e00294d835081f3598f17b04647",
+            "passes": 15,
+            "fails": 0
+          },
+          {
+            "id": "5413924bbdadbe9ffa84c44ecc90dcc9",
+            "passes": 15,
+            "fails": 0,
+            "name": "admin movies search 200",
+            "path": "::05. Quan tri Phim - Doc danh sach & chi tiet::admin movies search 200"
+          },
+          {
+            "fails": 0,
+            "name": "admin movie detail 200",
+            "path": "::05. Quan tri Phim - Doc danh sach & chi tiet::admin movie detail 200",
+            "id": "edbdfb45439855c1e56f08b568702f52",
+            "passes": 15
+          },
+          {
+            "id": "0e9132babf8d072c177442587ca15e92",
+            "passes": 15,
+            "fails": 0,
+            "name": "admin movie extras 200",
+            "path": "::05. Quan tri Phim - Doc danh sach & chi tiet::admin movie extras 200"
+          },
+          {
+            "passes": 15,
+            "fails": 0,
+            "name": "admin movie ingest 200",
+            "path": "::05. Quan tri Phim - Doc danh sach & chi tiet::admin movie ingest 200",
+            "id": "18a899d50506fa6f19832792ce45411e"
+          },
+          {
+            "name": "admin content/history 200",
+            "path": "::05. Quan tri Phim - Doc danh sach & chi tiet::admin content/history 200",
+            "id": "0fe0e8a542cff9e6999afbd3d55cac9d",
+            "passes": 15,
+            "fails": 0
+          },
+          {
+            "name": "admin content/jobs 200",
+            "path": "::05. Quan tri Phim - Doc danh sach & chi tiet::admin content/jobs 200",
+            "id": "fde307c52b2fe6ba297ad5545e3b2657",
+            "passes": 15,
+            "fails": 0
+          },
+          {
+            "name": "admin content/trash 200",
+            "path": "::05. Quan tri Phim - Doc danh sach & chi tiet::admin content/trash 200",
+            "id": "1ef3a02b9405d6c2ff3100a512486174",
+            "passes": 15,
+            "fails": 0
+          }
+        ],
+        "name": "05. Quan tri Phim - Doc danh sach & chi tiet",
+        "path": "::05. Quan tri Phim - Doc danh sach & chi tiet",
+        "id": "7dc7e12dba3855a5bfc583f882d494c3"
+      },
+      {
+        "name": "05. Quan tri Phim - Tao nhap, sua, preview & xoa sach",
+        "path": "::05. Quan tri Phim - Tao nhap, sua, preview & xoa sach",
+        "id": "5fe9a1b10adaa0c7c73d8972ce60ea8b",
+        "groups": [],
+        "checks": [
+          {
+            "name": "admin create draft 200",
+            "path": "::05. Quan tri Phim - Tao nhap, sua, preview & xoa sach::admin create draft 200",
+            "id": "0afda9c9887d2e9dcdff7ff60008e408",
+            "passes": 1,
+            "fails": 0
+          },
+          {
+            "name": "admin update draft 200",
+            "path": "::05. Quan tri Phim - Tao nhap, sua, preview & xoa sach::admin update draft 200",
+            "id": "3ccb219219390215c27699f012eda96c",
+            "passes": 1,
+            "fails": 0
+          },
+          {
+            "name": "admin preview draft 201",
+            "path": "::05. Quan tri Phim - Tao nhap, sua, preview & xoa sach::admin preview draft 201",
+            "id": "07ab950ff2143edc34c188888edfdc28",
+            "passes": 1,
+            "fails": 0
+          },
+          {
+            "fails": 0,
+            "name": "admin get preview 200",
+            "path": "::05. Quan tri Phim - Tao nhap, sua, preview & xoa sach::admin get preview 200",
+            "id": "8381ad4d024e7277b0a728cb4ccb0bb6",
+            "passes": 1
+          },
+          {
+            "name": "admin delete draft 200",
+            "path": "::05. Quan tri Phim - Tao nhap, sua, preview & xoa sach::admin delete draft 200",
+            "id": "250315f1c1388dad161b8323c8169b95",
+            "passes": 1,
+            "fails": 0
+          }
+        ]
+      }
+    ]
+  },
+  "options": {
+    "noColor": false,
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)",
+      "p(99)"
+    ],
+    "summaryTimeUnit": ""
+  },
+  "state": {
+    "isStdOutTTY": true,
+    "isStdErrTTY": true,
+    "testRunDurationMs": 51253.3711
+  },
+  "metrics": {
+    "http_req_blocked": {
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0,
+        "max": 299.1781,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 60.40385999999968,
+        "avg": 2.779997452229299
+      },
+      "type": "trend"
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 33.617363999999824,
+        "avg": 1.396996178343949,
+        "min": 0,
+        "med": 0,
+        "max": 142.9253
+      }
+    },
+    "group_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 1066.09,
+        "max": 2147.4759,
+        "p(90)": 1639.3709,
+        "p(95)": 1776.3323,
+        "p(99)": 2052.4900799999996,
+        "avg": 878.9929290322581,
+        "min": 128.4304
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 15,
+        "rate": 0.29266367612646654
+      }
+    },
+    "backend_app_dur{flow:admin-movies-write}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 27.519999999999996,
+        "p(99)": 29.344,
+        "avg": 15.48,
+        "min": 6.1,
+        "med": 16.9,
+        "max": 29.8,
+        "p(90)": 25.240000000000002
+      },
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      }
+    },
+    "vus": {
+      "values": {
+        "value": 1,
+        "min": 0,
+        "max": 1
+      },
+      "type": "gauge",
+      "contains": "default"
+    },
+    "backend_app_dur": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 7.7,
+        "max": 139.5,
+        "p(90)": 50.7999999999998,
+        "p(95)": 116.73999999999988,
+        "p(99)": 134.91000000000003,
+        "avg": 19.60322580645161,
+        "min": 2
+      }
+    },
+    "http_req_duration{flow:admin-auth}": {
+      "contains": "time",
+      "values": {
+        "max": 1004.8778,
+        "p(90)": 347.17762,
+        "p(95)": 498.3147599999995,
+        "p(99)": 903.5651919999999,
+        "avg": 217.00252352941175,
+        "min": 127.9137,
+        "med": 138.6239
+      },
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 1004.166,
+        "p(90)": 266.73998,
+        "p(95)": 317.1909399999998,
+        "p(99)": 440.71677199999993,
+        "avg": 176.86278853503185,
+        "min": 122.202,
+        "med": 139.7312
+      }
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 157
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0,
+        "max": 11.3557,
+        "p(90)": 0.7077800000000001,
+        "p(95)": 0.7829599999999999,
+        "p(99)": 2.259083999999996,
+        "avg": 0.27080063694267514,
+        "min": 0
+      }
+    },
+    "data_received": {
+      "contains": "data",
+      "values": {
+        "count": 849557,
+        "rate": 16575.63164659817
+      },
+      "type": "counter"
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 155,
+        "fails": 0
+      },
+      "thresholds": {
+        "rate>0.99": {
+          "ok": true
+        }
+      }
+    },
+    "backend_app_dur{flow:admin-auth}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 4.529999999999999,
+        "p(99)": 4.585999999999999,
+        "avg": 3.96,
+        "min": 2,
+        "med": 4.2,
+        "max": 4.6,
+        "p(90)": 4.46
+      },
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_receiving": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0,
+        "max": 36.0888,
+        "p(90)": 5.013000000000001,
+        "p(95)": 8.514939999999983,
+        "p(99)": 21.952291999999986,
+        "avg": 1.7283490445859873,
+        "min": 0
+      }
+    },
+    "http_req_duration{flow:admin-movies-read}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 268.78850000000006,
+        "p(95)": 308.4856,
+        "p(99)": 411.83839999999987,
+        "avg": 172.81327777777787,
+        "min": 122.202,
+        "med": 139.7727,
+        "max": 457.9939
+      },
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{kind:api}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 173.66924064516132,
+        "min": 122.202,
+        "med": 139.7312,
+        "max": 457.9939,
+        "p(90)": 270.42467999999997,
+        "p(95)": 315.88976999999994,
+        "p(99)": 428.03293
+      },
+      "thresholds": {
+        "p(95)<500": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs": {
+      "contains": "default",
+      "values": {
+        "count": 157,
+        "rate": 3.0632131434570162
+      },
+      "type": "counter"
+    },
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 2963.6186,
+        "med": 3207.5539,
+        "max": 4769.4309,
+        "p(90)": 3687.65822,
+        "p(95)": 4099.562959999999,
+        "p(99)": 4635.457312,
+        "avg": 3318.137886666667
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.7937878980891719,
+        "min": 0,
+        "med": 0,
+        "max": 64.574,
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 26.422307999999862
+      }
+    },
+    "backend_app_dur{flow:admin-movies-read}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 124.34999999999997,
+        "p(99)": 135.61,
+        "avg": 21.494074074074074,
+        "min": 2.6,
+        "med": 8.1,
+        "max": 139.5,
+        "p(90)": 88.10000000000005
+      },
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      }
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "min": 1,
+        "max": 1,
+        "value": 1
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 18109,
+        "rate": 353.32310073161216
+      }
+    },
+    "http_req_duration{expected_response:true}": {
+      "contains": "time",
+      "values": {
+        "max": 1004.8778,
+        "p(90)": 272.76348,
+        "p(95)": 321.1597399999999,
+        "p(99)": 441.56971599999997,
+        "avg": 178.86193821656053,
+        "min": 122.202,
+        "med": 139.7727
+      },
+      "type": "trend"
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 272.76348,
+        "p(95)": 321.1597399999999,
+        "p(99)": 441.56971599999997,
+        "avg": 178.86193821656053,
+        "min": 122.202,
+        "med": 139.7727,
+        "max": 1004.8778
+      }
+    },
+    "http_req_duration{flow:admin-movies-write}": {
+      "contains": "time",
+      "values": {
+        "avg": 212.49777999999998,
+        "min": 134.4055,
+        "med": 168.1427,
+        "max": 427.4945,
+        "p(90)": 326.40854,
+        "p(95)": 376.95151999999996,
+        "p(99)": 417.385904
+      },
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    }
+  },
+  "setup_data": {
+    "auth": {
+      "type": "session-csrf",
+      "cookieName": "rapdem_admin",
+      "cookieValue": "giOcFUBhpbceYnkWmNIHTa7-RnvR-rYxLkQMUsxWclQ",
+      "csrfHeader": "X-CSRF",
+      "csrfValue": "5bcP6Q5oWGad3kQbforGCyoT91aK7UyQG-T-QPhvybE"
+    }
+  }
+}

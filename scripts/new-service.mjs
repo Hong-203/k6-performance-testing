@@ -118,7 +118,12 @@ mainContent = mainContent
   .replace(/template-items/g, `${serviceName}-items`);
 fs.writeFileSync(mainTestPath, mainContent, 'utf-8');
 
+const serviceReportDir = path.join(rootDir, 'reports', serviceName);
+fs.mkdirSync(serviceReportDir, { recursive: true });
+fs.writeFileSync(path.join(serviceReportDir, '.gitkeep'), '', 'utf-8');
+
 console.log(`Created service "${serviceName}" at: ${targetDir}`);
+console.log(`Created report dir: ${serviceReportDir}`);
 if (openApiEndpoints.length > 0) {
   console.log(`Imported ${openApiEndpoints.length} public OpenAPI endpoints -> data/openapi-public-endpoints.json`);
 }

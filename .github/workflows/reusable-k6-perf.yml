@@ -64,7 +64,7 @@ jobs:
           OTEL_EXPORTER_OTLP_COMPRESSION: gzip
           K6_OTEL_METRIC_PREFIX: k6_
         run: |
-          mkdir -p reports
+          mkdir -p "reports/${{ inputs.service }}"
           OTEL_FLAG=""
           if [ "${{ inputs.enable-new-relic }}" = "true" ] && [ -n "${{ secrets.NEW_RELIC_LICENSE_KEY }}" ]; then
             OTEL_FLAG="-o opentelemetry"
@@ -82,6 +82,6 @@ jobs:
         with:
           name: k6-report-${{ inputs.service }}-${{ inputs.env }}-${{ inputs.profile }}
           path: |
-            reports/*.html
-            reports/*.json
+            reports/**/*.html
+            reports/**/*.json
           retention-days: 30

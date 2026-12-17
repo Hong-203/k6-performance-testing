@@ -37,6 +37,6 @@ Hãy cập nhật và nâng cấp kịch bản kiểm thử hiệu năng cho ser
 3. Nếu thay đổi tên service, env mới hoặc cách chạy CI, kiểm tra đồng bộ lại `.github/workflows/perf-manual.yml` và `.github/workflows/perf-nightly.yml`.
 4. **Kiểm chứng sau khi sửa**:
    - Chạy `npm run typecheck` (`tsc --noEmit`) đảm bảo 0 lỗi TypeScript.
-   - Chạy test thực tế nhẹ (ví dụ `k6 run -e ENV=dev -e PROFILE=vu1 services/[tên-service-hiện-tại]/scenarios/main.test.ts` hoặc `smoke`) để xác nhận toàn bộ check mới/cũ pass 100%, không lỗi `400/404/5xx`, và xuất thành công HTML + JSON report trong `reports/`.
+   - Chạy test thực tế nhẹ (ví dụ `k6 run -e ENV=dev -e PROFILE=vu1 services/[tên-service-hiện-tại]/scenarios/main.test.ts` hoặc `smoke`) để xác nhận toàn bộ check mới/cũ pass 100%, không lỗi `400/404/5xx`, và xuất thành công HTML + JSON report trong `reports/<service>/` (đảm bảo thư mục `reports/<service>/` đã tồn tại trước khi chạy).
    - Tóm tắt rõ: API nào đã thêm/sửa/xóa, kết quả chạy kiểm chứng thực tế, và lưu ý (nếu có thay đổi biến môi trường/secrets).
 ```

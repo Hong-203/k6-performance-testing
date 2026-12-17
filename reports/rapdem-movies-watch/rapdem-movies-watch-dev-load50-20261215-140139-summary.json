@@ -1,0 +1,511 @@
+{
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)",
+      "p(99)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": false
+  },
+  "state": {
+    "isStdOutTTY": true,
+    "isStdErrTTY": true,
+    "testRunDurationMs": 226253.0389
+  },
+  "metrics": {
+    "http_req_failed": {
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 7728
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      },
+      "type": "rate"
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "max": 50,
+        "value": 50,
+        "min": 50
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 4939.6782,
+        "p(90)": 314.47634,
+        "p(95)": 416.60525499999994,
+        "p(99)": 662.9328779999984,
+        "avg": 177.04437722567218,
+        "min": 62.4259,
+        "med": 140.25565
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0,
+        "p(99)": 0,
+        "avg": 0.9221115683229814,
+        "min": 0,
+        "med": 0,
+        "max": 213.079,
+        "p(90)": 0
+      }
+    },
+    "backend_app_dur": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 16.25,
+        "p(95)": 31.8,
+        "p(99)": 85.1,
+        "avg": 8.320968614718613,
+        "min": 0.3,
+        "med": 4.2,
+        "max": 230.2
+      }
+    },
+    "data_received": {
+      "contains": "data",
+      "values": {
+        "count": 4684810901,
+        "rate": 20706068.408082716
+      },
+      "type": "counter"
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 305.97724999999974,
+        "p(99)": 494.89245399999976,
+        "avg": 130.17650245859195,
+        "min": 51.3673,
+        "med": 114.11025000000001,
+        "max": 1114.1936,
+        "p(90)": 194.63197000000002
+      }
+    },
+    "backend_app_dur{flow:movies-browse}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 8.404999999999996,
+        "p(99)": 15.210000000000036,
+        "avg": 3.6292261904761864,
+        "min": 0.3,
+        "med": 2.9,
+        "max": 87.4,
+        "p(90)": 6.6
+      },
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 0,
+        "p(99)": 0,
+        "avg": 0.3888984342650103,
+        "min": 0,
+        "med": 0,
+        "max": 76.3439,
+        "p(90)": 0
+      }
+    },
+    "iterations": {
+      "contains": "default",
+      "values": {
+        "count": 336,
+        "rate": 1.4850629261536958
+      },
+      "type": "counter"
+    },
+    "http_req_duration{kind:media}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "max": 4939.6782,
+        "p(90)": 248.51554000000002,
+        "p(95)": 324.10394499999967,
+        "p(99)": 644.5944070000004,
+        "avg": 152.90183422619074,
+        "min": 62.4259,
+        "med": 119.0803
+      },
+      "thresholds": {
+        "p(95)<6000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{flow:movie-detail}": {
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      },
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 192.4713610863095,
+        "min": 106.1832,
+        "med": 153.18485,
+        "max": 774.9257,
+        "p(90)": 340.32846,
+        "p(95)": 444.3131949999999,
+        "p(99)": 528.147872
+      }
+    },
+    "http_req_duration{flow:movies-browse}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 543.331075,
+        "avg": 182.122191488095,
+        "min": 108.4438,
+        "med": 146.86105,
+        "max": 1114.8094,
+        "p(90)": 312.01484000000033,
+        "p(95)": 408.01662999999996
+      },
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_receiving": {
+      "contains": "time",
+      "values": {
+        "avg": 46.72999236542454,
+        "min": 0,
+        "med": 13.8491,
+        "max": 4824.2886,
+        "p(90)": 125.71089,
+        "p(95)": 213.03612999999999,
+        "p(99)": 469.8565919999954
+      },
+      "type": "trend"
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "passes": 7728,
+        "fails": 0,
+        "rate": 1
+      },
+      "thresholds": {
+        "rate>0.99": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 7728,
+        "rate": 34.156447301535
+      }
+    },
+    "backend_app_dur{flow:movie-detail}": {
+      "contains": "time",
+      "values": {
+        "avg": 8.818229166666676,
+        "min": 0.3,
+        "med": 7,
+        "max": 230.2,
+        "p(90)": 15.9,
+        "p(95)": 19.68499999999999,
+        "p(99)": 40.91399999999999
+      },
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_duration{kind:api}": {
+      "values": {
+        "p(95)": 469.27164999999997,
+        "p(99)": 668.4137750000008,
+        "avg": 203.38169686147148,
+        "min": 106.1832,
+        "med": 151.55450000000002,
+        "max": 1773.7613,
+        "p(90)": 383.3973
+      },
+      "thresholds": {
+        "p(95)<=200": {
+          "ok": false
+        },
+        "p(99)<=210": {
+          "ok": false
+        }
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 140.25565,
+        "max": 4939.6782,
+        "p(90)": 314.47634,
+        "p(95)": 416.60525499999994,
+        "p(99)": 662.9328779999984,
+        "avg": 177.04437722567218,
+        "min": 62.4259
+      }
+    },
+    "data_sent": {
+      "contains": "data",
+      "values": {
+        "count": 11573965,
+        "rate": 51154.95931577518
+      },
+      "type": "counter"
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 0,
+        "p(95)": 0,
+        "p(99)": 0,
+        "avg": 0.5286026138716355,
+        "min": 0,
+        "med": 0,
+        "max": 131.4853
+      }
+    },
+    "group_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 967.7251,
+        "max": 33034.5089,
+        "p(90)": 24380.81837,
+        "p(95)": 24822.746585,
+        "p(99)": 26911.269701999998,
+        "avg": 8705.129046726184,
+        "min": 465.7542
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "min": 1,
+        "max": 50,
+        "value": 1
+      }
+    },
+    "backend_app_dur{flow:hls-watch-long}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0.4,
+        "med": 4.9,
+        "max": 109.2,
+        "p(90)": 63.77999999999997,
+        "p(95)": 85.04499999999999,
+        "p(99)": 95.01599999999999,
+        "avg": 19.055803571428584
+      },
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_duration{flow:hls-watch-long}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(99)": 787.9051020000005,
+        "avg": 170.82316245748325,
+        "min": 62.4259,
+        "med": 127.2569,
+        "max": 4939.6782,
+        "p(90)": 308.56634999999983,
+        "p(95)": 401.3753449999998
+      },
+      "thresholds": {
+        "p(95)<60000": {
+          "ok": true
+        }
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 0.57989,
+        "p(95)": 0.647765,
+        "p(99)": 0.8007109999999996,
+        "avg": 0.13788240165631468,
+        "min": 0,
+        "med": 0,
+        "max": 11.1445
+      }
+    },
+    "iteration_duration": {
+      "contains": "time",
+      "values": {
+        "avg": 28116.64150148809,
+        "min": 26723.2848,
+        "med": 27865.384400000003,
+        "max": 36675.9793,
+        "p(90)": 28935.872750000002,
+        "p(95)": 29977.652325,
+        "p(99)": 32829.775379999985
+      },
+      "type": "trend"
+    }
+  },
+  "setup_data": {
+    "auth": {
+      "type": "none"
+    }
+  },
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [
+      {
+        "name": "01. Phim - Danh sach & Tim kiem",
+        "path": "::01. Phim - Danh sach & Tim kiem",
+        "id": "0fa3393b5753e4e45351d220caf77f68",
+        "groups": [],
+        "checks": [
+          {
+            "name": "health 200",
+            "path": "::01. Phim - Danh sach & Tim kiem::health 200",
+            "id": "5d7f1e93b71c0479ea1a12117f319fc5",
+            "passes": 336,
+            "fails": 0
+          },
+          {
+            "fails": 0,
+            "name": "movies list 200",
+            "path": "::01. Phim - Danh sach & Tim kiem::movies list 200",
+            "id": "1378a468d7e32f469bd0087de9548383",
+            "passes": 336
+          },
+          {
+            "passes": 336,
+            "fails": 0,
+            "name": "movies suggest 200",
+            "path": "::01. Phim - Danh sach & Tim kiem::movies suggest 200",
+            "id": "2ceb50ebc8b4a7c7db19fa1746eaae94"
+          },
+          {
+            "name": "movies search 200",
+            "path": "::01. Phim - Danh sach & Tim kiem::movies search 200",
+            "id": "8550e1674e0ce84054cd3f4730c0dc60",
+            "passes": 336,
+            "fails": 0
+          },
+          {
+            "name": "movies random 200",
+            "path": "::01. Phim - Danh sach & Tim kiem::movies random 200",
+            "id": "4eb9284d6a989c5bcb7c611e472f13e2",
+            "passes": 336,
+            "fails": 0
+          }
+        ]
+      },
+      {
+        "name": "01. Phim - Chi tiet & View",
+        "path": "::01. Phim - Chi tiet & View",
+        "id": "59e278cbdc5d67f7aa92241585bf60fa",
+        "groups": [],
+        "checks": [
+          {
+            "name": "movie detail 200",
+            "path": "::01. Phim - Chi tiet & View::movie detail 200",
+            "id": "215bb72d8ac965712ed65a65d93e9d60",
+            "passes": 336,
+            "fails": 0
+          },
+          {
+            "name": "movie episode detail 200",
+            "path": "::01. Phim - Chi tiet & View::movie episode detail 200",
+            "id": "e7feeefd04ea760ebb38b07c44877578",
+            "passes": 336,
+            "fails": 0
+          },
+          {
+            "name": "page-views play 202",
+            "path": "::01. Phim - Chi tiet & View::page-views play 202",
+            "id": "6c8606b83a70f37fcdc76e7fd0044b73",
+            "passes": 336,
+            "fails": 0
+          },
+          {
+            "name": "movie views 202",
+            "path": "::01. Phim - Chi tiet & View::movie views 202",
+            "id": "e5f300ca5cc9e9f60e713151ee6c7bc0",
+            "passes": 336,
+            "fails": 0
+          }
+        ]
+      },
+      {
+        "name": "01. Phim - Phat HLS + Edge verify",
+        "path": "::01. Phim - Phat HLS + Edge verify",
+        "id": "1a9236ba9c24dfec991980e0f2444200",
+        "groups": [],
+        "checks": [
+          {
+            "name": "master.m3u8 200",
+            "path": "::01. Phim - Phat HLS + Edge verify::master.m3u8 200",
+            "id": "b2d798ba02c31d2fe1effd02acd74dfc",
+            "passes": 336,
+            "fails": 0
+          },
+          {
+            "name": "index.m3u8 200",
+            "path": "::01. Phim - Phat HLS + Edge verify::index.m3u8 200",
+            "id": "f7823514d0451473768cdface2f4ab2a",
+            "passes": 336,
+            "fails": 0
+          },
+          {
+            "name": "segment media 200",
+            "path": "::01. Phim - Phat HLS + Edge verify::segment media 200",
+            "id": "ad62e4af348eb4c121c5d5b714311b43",
+            "passes": 4032,
+            "fails": 0
+          }
+        ]
+      }
+    ],
+    "checks": []
+  }
+}

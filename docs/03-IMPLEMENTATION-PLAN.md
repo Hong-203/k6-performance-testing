@@ -41,8 +41,8 @@ Lộ trình dựng framework được chia làm **5 Phase** theo thứ tự ưu 
   4. Xây dựng `core/reporters/summary-reporter.ts`:
      - Cài đặt hàm `buildSummaryHandler(service, env, profile)` cho `handleSummary(data)`:
        - Xuất `stdout` (console table có màu).
-       - Xuất `reports/<service>-<env>-<profile>-summary.json`.
-       - Xuất `reports/<service>-<env>-<profile>-report.html` (dùng `k6-reporter` bundle hoặc template HTML tiếng Việt tùy biến có tách bảng `< 200ms`).
+       - Xuất `reports/<service>/<service>-<env>-<profile>-<timestamp>-summary.json`.
+       - Xuất `reports/<service>/<service>-<env>-<profile>-<timestamp>-report.html` (template HTML tiếng Việt tùy biến có biểu đồ SVG, `p(95)`/`p(99)` và đánh giá SLA theo từng flow).
 - **Tiêu chí nghiệm thu (DoD):**
   - Tự động sinh đủ cả Console + JSON + HTML sau mỗi lần `k6 run`.
   - Hỗ trợ song song `K6_WEB_DASHBOARD=true` khi dev muốn xem realtime tại `:5665`.
@@ -61,7 +61,7 @@ Lộ trình dựng framework được chia làm **5 Phase** theo thứ tự ưu 
      - `scenarios/main.test.ts`: Lắp các flow, hỗ trợ cờ `-e SKIP_MEDIA=true` và `-e INCLUDE_REPORTS=true`.
   3. Onboard thêm 1–2 service tiếp theo của bạn theo `_template` để kiểm chứng tính linh hoạt (đặc biệt trường hợp service có Auth JWT).
 - **Tiêu chí nghiệm thu (DoD):**
-  - Chạy độc lập `rapdem-api` ở `vu1` và `smoke` đạt 100% checks pass, sinh report vào `reports/`.
+  - Chạy độc lập `rapdem-api` ở `vu1` và `smoke` đạt 100% checks pass, sinh report vào `reports/<service>/`.
   - Thêm mới 1 service thứ 2 chỉ mất < 15 phút và không sửa bất kỳ dòng nào trong `core/`.
 
 ---

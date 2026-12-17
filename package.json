@@ -10,6 +10,14 @@
     "test:rapdem:vu1": "k6 run -e ENV=dev -e PROFILE=vu1 services/rapdem-api/scenarios/main.test.ts",
     "test:rapdem:smoke": "k6 run -e ENV=dev -e PROFILE=smoke services/rapdem-api/scenarios/main.test.ts",
     "test:rapdem:load": "k6 run -e ENV=dev -e PROFILE=load services/rapdem-api/scenarios/main.test.ts",
+    "test:rapdem:watch1": "k6 run -e ENV=dev -e PROFILE=vu1 services/rapdem-api/scenarios/movies-watch.test.ts",
+    "test:rapdem:watch50": "k6 run -e ENV=dev -e PROFILE=load50 services/rapdem-api/scenarios/movies-watch.test.ts",
+    "test:rapdem:watch100": "k6 run -e ENV=dev -e PROFILE=load100 services/rapdem-api/scenarios/movies-watch.test.ts",
+    "test:rapdem:watch150": "k6 run -e ENV=dev -e PROFILE=load150 services/rapdem-api/scenarios/movies-watch.test.ts",
+    "test:rapdem:admin1": "k6 run -e ENV=dev -e PROFILE=vu1 services/rapdem-api/scenarios/admin-movies.test.ts",
+    "test:rapdem:admin5": "k6 run -e ENV=dev -e PROFILE=load5 services/rapdem-api/scenarios/admin-movies.test.ts",
+    "report:rapdem:watch-suite": "node scripts/generate-suite-report.mjs --service rapdem-movies-watch --env dev --profiles vu1,load50,load100,load150 --title \"01. Phim — Báo cáo tổng hợp 1, 50, 100, 150 VUs\" --out reports/rapdem-movies-watch/rapdem-movies-watch-suite-1-150vu-report.html",
+    "report:rapdem:admin-suite": "node scripts/generate-suite-report.mjs --service rapdem-admin-movies --env dev --profiles vu1,load5 --title \"05. Quản trị Phim — Báo cáo tổng hợp 1 & 5 VUs\" --out reports/rapdem-admin-movies/rapdem-admin-movies-suite-1-5vu-report.html",
     "test:template:smoke": "k6 run -e ENV=dev -e PROFILE=smoke services/_template/scenarios/main.test.ts"
   },
   "devDependencies": {

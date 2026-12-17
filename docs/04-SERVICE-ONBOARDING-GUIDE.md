@@ -148,7 +148,7 @@ export function runOrderFlow(client: HttpClient, orderId: string): void {
    k6 run -e ENV=dev -e PROFILE=vu1 services/order-service/scenarios/main.test.ts
    k6 run -e ENV=dev -e PROFILE=smoke services/order-service/scenarios/main.test.ts
    ```
-   Kiểm tra báo cáo HTML tự sinh tại `reports/order-service-dev-smoke-report.html`.
+   Kiểm tra báo cáo HTML tự sinh tại `reports/order-service/order-service-dev-smoke-<timestamp>-report.html` (hoặc `*-latest-report.html`). Lưu ý: nếu tạo service thủ công không qua `npm run new-service`, cần tạo trước thư mục `reports/<service>/` vì k6 `handleSummary` không tự tạo thư mục con.
 2. Đăng ký vào CI/CD:
    - Thêm `order-service` vào danh sách `options` trong `.github/workflows/perf-manual.yml`.
    - Thêm vào `matrix.include` trong `.github/workflows/perf-nightly.yml` để chạy tự động hàng đêm.

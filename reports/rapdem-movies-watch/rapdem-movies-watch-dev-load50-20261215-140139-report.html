@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Báo cáo Hiệu năng — rapdem-movies-watch (dev / load50)</title>
+  <style>
+    :root {
+      --bg:#0f172a; --surface:#1e293b; --surface2:#263348; --bd:#334155;
+      --txt:#f1f5f9; --muted:#94a3b8; --acc:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; padding:26px 18px 56px;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+      background:var(--bg); color:var(--txt); line-height:1.6;
+    }
+    .container { max-width:1240px; margin:0 auto; }
+    header {
+      background:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);
+      border:1px solid var(--bd); border-radius:16px; padding:24px 28px; margin-bottom:22px;
+    }
+    header h1 { margin:0 0 8px; font-size:24px; color:#fff; }
+    .meta { display:flex; flex-wrap:wrap; gap:14px; font-size:13.5px; color:var(--muted); }
+    .meta code, code { background:rgba(56,189,248,0.12); color:var(--acc); padding:2px 7px; border-radius:6px; font-size:12.5px; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px; margin-bottom:22px; }
+    .kpi { background:var(--surface); border:1px solid var(--bd); border-radius:14px; padding:18px 20px; }
+    .kpi-label { font-size:13px; color:var(--muted); margin-bottom:6px; }
+    .kpi-val { font-size:23px; font-weight:700; color:#fff; }
+    .kpi-sub { font-size:12.5px; color:var(--muted); margin-top:6px; }
+    .card { background:var(--surface); border:1px solid var(--bd); border-radius:16px; padding:22px 24px; margin-bottom:20px; }
+    .card h2 { margin:0 0 14px; font-size:18px; color:#fff; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media (max-width:920px) { .grid-2 { grid-template-columns:1fr; } }
+    table { width:100%; border-collapse:collapse; font-size:13.5px; }
+    th, td { padding:10px 12px; border-bottom:1px solid var(--bd); text-align:left; vertical-align:top; }
+    th { background:var(--surface2); color:#cbd5e1; font-weight:600; }
+    tr:hover td { background:rgba(255,255,255,0.02); }
+    .badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:600; }
+    .badge-ok { background:rgba(34,197,94,0.16); color:#4ade80; border:1px solid rgba(34,197,94,0.3); }
+    .badge-info { background:rgba(56,189,248,0.16); color:#38bdf8; border:1px solid rgba(56,189,248,0.3); }
+    .badge-warn { background:rgba(239,68,68,0.16); color:#f87171; border:1px solid rgba(239,68,68,0.3); }
+    .val-good { color:#4ade80; font-weight:600; }
+    .val-mid { color:#fbbf24; font-weight:600; }
+    .val-bad { color:#f87171; font-weight:600; }
+    .muted { color:var(--muted); }
+    .callout {
+      border-left:4px solid var(--acc); background:rgba(56,189,248,0.08);
+      padding:14px 18px; border-radius:0 10px 10px 0;
+    }
+    .callout.good { border-left-color:var(--ok); background:rgba(34,197,94,0.08); }
+    .callout.warn { border-left-color:var(--warn); background:rgba(245,158,11,0.08); }
+    .callout ul { margin:0; padding-left:18px; }
+    .callout li { margin-bottom:6px; }
+    .chart-box { width:100%; overflow-x:auto; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Báo cáo Kiểm thử Hiệu năng — rapdem-movies-watch</h1>
+    <div class="meta">
+      <span>Mục tiêu: <code>https://rapdemdev.bigk.click</code></span>
+      <span>Môi trường: <code>dev</code></span>
+      <span>Profile: <code>load50</code> (max <strong>50 VUs</strong>)</span>
+      <span>Thời điểm xuất: <code>2026-12-15T07:01:39.749Z</code></span>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Tổng Request &amp; Thông lượng</div>
+      <div class="kpi-val">7728 req</div>
+      <div class="kpi-sub"><strong>34.16 req/s</strong> · 336 vòng lặp (1.49/s)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Độ ổn định &amp; Kiểm tra (Checks)</div>
+      <div class="kpi-val val-good">0.00% lỗi</div>
+      <div class="kpi-sub">Checks pass: <strong>100.00%</strong> (7728/7728) · 429: 0</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Độ trễ API JSON (<code>kind:api</code>)</div>
+      <div class="kpi-val val-mid">469.3 ms <small style="font-size:13px;font-weight:400">(p95)</small></div>
+      <div class="kpi-sub">p99: 668.4 ms · avg: 203.4 ms · Media p95: 324.1 ms</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Backend App (<code>Server-Timing</code>) &amp; Băng thông</div>
+      <div class="kpi-val val-good">31.8 ms <small style="font-size:13px;font-weight:400">(p95)</small></div>
+      <div class="kpi-sub">Backend avg: 8.3 ms · Nhận: 4.68 GB (20.71 MB/s ~ 165.6 Mbps)</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>1. Kết luận nhanh &amp; Chẩn đoán tự động</h2>
+    <div class="callout warn">
+      <ul>
+        <li><strong>Cảnh báo ngưỡng SLA (2 ngưỡng vượt):</strong> Tỷ lệ lỗi HTTP <strong>0.00%</strong> (0 lỗi), kiểm tra bảng Quality Gates bên dưới để xem chi tiết.</li>
+<li><strong>Xử lý nội bộ Backend (<code>Server-Timing</code>):</strong> avg <strong>8.3 ms</strong>, p(95) <strong>31.8 ms</strong> (rất nhanh, chưa nghẽn DB/App).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Bảng Chỉ số Tổng hợp Chi tiết</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Chỉ số (Metric)</th>
+          <th>Giá trị đo được</th>
+          <th>Chi tiết phân vị / Tốc độ</th>
+          <th>Nhận định</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Vòng lặp hoàn thành</strong> (<code>iterations</code>)</td>
+          <td><strong>336</strong> lượt</td>
+          <td>1.49 lượt/s</td>
+          <td>Chạy với tối đa <strong>50 VUs</strong> đồng thời</td>
+        </tr>
+        <tr>
+          <td><strong>Thời gian 1 vòng lặp</strong> (<code>iteration_duration</code>)</td>
+          <td>avg <strong>28.12 s</strong></td>
+          <td>p95: 29.98 s</td>
+          <td>Thời gian hoàn tất trọn 1 hành trình user</td>
+        </tr>
+        <tr>
+          <td><strong>Tổng Request &amp; Thông lượng</strong> (<code>http_reqs</code>)</td>
+          <td><strong>7728</strong> req</td>
+          <td><strong>34.16 req/s</strong></td>
+          <td>Tốc độ xử lý trung bình của lần chạy</td>
+        </tr>
+        <tr>
+          <td><strong>Lưu lượng mạng</strong> (<code>data_received</code> / <code>sent</code>)</td>
+          <td>Nhận: <strong>4.68 GB</strong></td>
+          <td><strong>20.71 MB/s</strong> (~165.6 Mbps) · Gửi: 11.57 MB</td>
+          <td>Tổng dữ liệu truyền tải qua mạng</td>
+        </tr>
+        <tr>
+          <td><strong>Backend Processing</strong> (<code>backend_app_dur</code>)</td>
+          <td>avg <strong>8.3 ms</strong></td>
+          <td>p95: <strong>31.8 ms</strong> · max: 230.2 ms</td>
+          <td>Thời gian xử lý thuần trong code backend (không tính mạng)</td>
+        </tr>
+        <tr>
+          <td><strong>Độ trễ API JSON</strong> (<code>kind:api</code>)</td>
+          <td>avg <strong>203.4 ms</strong></td>
+          <td>p95: <strong>469.3 ms</strong> · p99: <strong>668.4 ms</strong></td>
+          <td><span class="badge badge-warn">Vượt SLA 200/210ms</span></td>
+        </tr>
+        <tr>
+          <td><strong>Độ trễ Media / Video</strong> (<code>kind:media</code>)</td>
+          <td>avg <strong>152.9 ms</strong></td>
+          <td>p95: <strong>324.1 ms</strong> · max: 4.94 s</td>
+          <td><span class="badge badge-ok">&lt; 4s</span></td>
+        </tr>
+        <tr>
+          <td><strong>TTFB vs Nhận dữ liệu</strong></td>
+          <td>wait p95: <strong>306.0 ms</strong></td>
+          <td>recv p95: <strong>213.0 ms</strong> (wait avg 130.2 ms, recv avg 46.7 ms)</td>
+          <td>Tách thời gian chờ server phản hồi vs tải body</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>3. Biểu đồ Phân rã Độ trễ p(95)</h2>
+      <p class="muted" style="font-size:12.5px;margin-top:0">So sánh xử lý nội bộ backend, chờ TTFB, tải body và tổng độ trễ.</p>
+      <div class="chart-box"><svg viewBox="0 0 560 224" width="100%" height="224"><line x1="314.1" y1="6" x2="314.1" y2="202" stroke="#475569" stroke-dasharray="3,3"/><text x="314.1" y="216" text-anchor="middle" fill="#94a3b8" font-size="10">200ms</text><text x="175" y="27" text-anchor="end" fill="#cbd5e1" font-size="11.5">Backend App (Server-Timing)</text><rect x="185" y="15" width="20.5" height="18" rx="4" fill="#22c55e"><title>p95: 31.8 ms | avg: 8.3 ms</title></rect><text x="211.5" y="28" fill="#e2e8f0" font-size="11" font-weight="600">31.8 ms</text><text x="175" y="65" text-anchor="end" fill="#cbd5e1" font-size="11.5">Chờ byte đầu (TTFB)</text><rect x="185" y="53" width="197.6" height="18" rx="4" fill="#38bdf8"><title>p95: 306.0 ms | avg: 130.2 ms</title></rect><text x="388.6" y="66" fill="#e2e8f0" font-size="11" font-weight="600">306.0 ms</text><text x="175" y="103" text-anchor="end" fill="#cbd5e1" font-size="11.5">Tải dữ liệu (Receiving)</text><rect x="185" y="91" width="137.6" height="18" rx="4" fill="#f59e0b"><title>p95: 213.0 ms | avg: 46.7 ms</title></rect><text x="328.6" y="104" fill="#e2e8f0" font-size="11" font-weight="600">213.0 ms</text><text x="175" y="141" text-anchor="end" fill="#cbd5e1" font-size="11.5">Tổng độ trễ API (kind:api)</text><rect x="185" y="129" width="303.0" height="18" rx="4" fill="#a78bfa"><title>p95: 469.3 ms | avg: 203.4 ms</title></rect><text x="494.0" y="142" fill="#e2e8f0" font-size="11" font-weight="600">469.3 ms</text><text x="175" y="179" text-anchor="end" fill="#cbd5e1" font-size="11.5">Tổng độ trễ chung</text><rect x="185" y="167" width="269.0" height="18" rx="4" fill="#f472b6"><title>p95: 416.6 ms | avg: 177.0 ms</title></rect><text x="460.0" y="180" fill="#e2e8f0" font-size="11" font-weight="600">416.6 ms</text></svg></div>
+    </section>
+    <section class="card">
+      <h2>4. Biểu đồ Độ trễ p(95) theo từng Flow</h2>
+      <p class="muted" style="font-size:12.5px;margin-top:0">Xanh lá: &lt; 200ms · Xanh dương: &lt; 500ms · Cam: &ge; 500ms.</p>
+      <div class="chart-box"><svg viewBox="0 0 560 240" width="100%" height="240"><line x1="52" y1="196" x2="540" y2="196" stroke="#334155" stroke-dasharray="3,3"/><text x="46" y="200" text-anchor="end" fill="#94a3b8" font-size="10.5">0.0 ms</text><line x1="52" y1="152.5" x2="540" y2="152.5" stroke="#334155" stroke-dasharray="3,3"/><text x="46" y="156.5" text-anchor="end" fill="#94a3b8" font-size="10.5">111.1 ms</text><line x1="52" y1="109" x2="540" y2="109" stroke="#334155" stroke-dasharray="3,3"/><text x="46" y="113" text-anchor="end" fill="#94a3b8" font-size="10.5">222.2 ms</text><line x1="52" y1="65.5" x2="540" y2="65.5" stroke="#334155" stroke-dasharray="3,3"/><text x="46" y="69.5" text-anchor="end" fill="#94a3b8" font-size="10.5">333.2 ms</text><line x1="52" y1="22" x2="540" y2="22" stroke="#334155" stroke-dasharray="3,3"/><text x="46" y="26" text-anchor="end" fill="#94a3b8" font-size="10.5">444.3 ms</text><line x1="52" y1="117.7" x2="540" y2="117.7" stroke="#22c55e" stroke-dasharray="4,3" opacity="0.7"/><text x="540" y="113.7" text-anchor="end" fill="#4ade80" font-size="10">Mốc 200ms</text><rect x="111.3" y="36.2" width="44" height="159.8" rx="4" fill="#38bdf8"><title>movies-browse: p95=408.0 ms | avg=182.1 ms</title></rect><text x="133.3" y="31.2" text-anchor="middle" fill="#e2e8f0" font-size="10">408.0 ms</text><text x="133.3" y="226" text-anchor="middle" fill="#cbd5e1" font-size="10.5">movies-browse</text><rect x="274.0" y="22.0" width="44" height="174.0" rx="4" fill="#38bdf8"><title>movie-detail: p95=444.3 ms | avg=192.5 ms</title></rect><text x="296.0" y="17.0" text-anchor="middle" fill="#e2e8f0" font-size="10">444.3 ms</text><text x="296.0" y="226" text-anchor="middle" fill="#cbd5e1" font-size="10.5">movie-detail</text><rect x="436.7" y="38.8" width="44" height="157.2" rx="4" fill="#38bdf8"><title>hls-watch-long: p95=401.4 ms | avg=170.8 ms</title></rect><text x="458.7" y="33.8" text-anchor="middle" fill="#e2e8f0" font-size="10">401.4 ms</text><text x="458.7" y="226" text-anchor="middle" fill="#cbd5e1" font-size="10.5">hls-watch-long</text></svg></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>5. Thống kê theo từng Nhóm Chức năng / Flow &amp; Mốc SLA &le; 200ms (Max 210ms)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Flow / Nhóm chức năng</th>
+          <th>Đánh giá SLA (&le;200 / &le;210ms)</th>
+          <th>avg</th>
+          <th>med</th>
+          <th>p(95)</th>
+          <th>p(99)</th>
+          <th>max</th>
+          <th>Backend App p(95)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+        <td><strong>movies-browse</strong></td>
+        <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+        <td>182.1 ms</td>
+        <td>146.9 ms</td>
+        <td><strong>408.0 ms</strong></td>
+        <td><strong>543.3 ms</strong></td>
+        <td>1.11 s</td>
+        <td>8.4 ms <small class="muted">(avg 3.6 ms)</small></td>
+      </tr>
+<tr>
+        <td><strong>movie-detail</strong></td>
+        <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+        <td>192.5 ms</td>
+        <td>153.2 ms</td>
+        <td><strong>444.3 ms</strong></td>
+        <td><strong>528.1 ms</strong></td>
+        <td>774.9 ms</td>
+        <td>19.7 ms <small class="muted">(avg 8.8 ms)</small></td>
+      </tr>
+<tr>
+        <td><strong>hls-watch-long</strong></td>
+        <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+        <td>170.8 ms</td>
+        <td>127.3 ms</td>
+        <td><strong>401.4 ms</strong></td>
+        <td><strong>787.9 ms</strong></td>
+        <td>4.94 s</td>
+        <td>85.0 ms <small class="muted">(avg 19.1 ms)</small></td>
+      </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>6. Quality Gates (Ngưỡng SLA của Service)</h2>
+    <table>
+      <thead><tr><th>Metric</th><th>Điều kiện</th><th>Kết quả</th></tr></thead>
+      <tbody><tr><td><code>http_req_failed</code></td><td><code>rate&lt;0.01</code></td><td><span class="badge badge-ok">ĐẠT (PASS)</span></td></tr>
+<tr><td><code>http_req_duration{kind:media}</code></td><td><code>p(95)&lt;6000</code></td><td><span class="badge badge-ok">ĐẠT (PASS)</span></td></tr>
+<tr><td><code>checks</code></td><td><code>rate&gt;0.99</code></td><td><span class="badge badge-ok">ĐẠT (PASS)</span></td></tr>
+<tr><td><code>http_req_duration{kind:api}</code></td><td><code>p(95)&lt;=200</code></td><td><span class="badge badge-warn">VƯỢT NGƯỠNG</span></td></tr>
+<tr><td><code>http_req_duration{kind:api}</code></td><td><code>p(99)&lt;=210</code></td><td><span class="badge badge-warn">VƯỢT NGƯỠNG</span></td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>7. Chi tiết Toàn bộ Functional Checks (12)</h2>
+    <table>
+      <thead><tr><th>Nhóm</th><th>Check</th><th>Pass</th><th>Fail</th><th>Tỷ lệ</th></tr></thead>
+      <tbody><tr>
+        <td><small class="muted">01. Phim - Danh sach &amp; Tim kiem</small></td>
+        <td><code>health 200</code></td>
+        <td class="val-good">336</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr>
+<tr>
+        <td><small class="muted">01. Phim - Danh sach &amp; Tim kiem</small></td>
+        <td><code>movies list 200</code></td>
+        <td class="val-good">336</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr>
+<tr>
+        <td><small class="muted">01. Phim - Danh sach &amp; Tim kiem</small></td>
+        <td><code>movies suggest 200</code></td>
+        <td class="val-good">336</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr>
+<tr>
+        <td><small class="muted">01. Phim - Danh sach &amp; Tim kiem</small></td>
+        <td><code>movies search 200</code></td>
+        <td class="val-good">336</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr>
+<tr>
+        <td><small class="muted">01. Phim - Danh sach &amp; Tim kiem</small></td>
+        <td><code>movies random 200</code></td>
+        <td class="val-good">336</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr>
+<tr>
+        <td><small class="muted">01. Phim - Chi tiet &amp; View</small></td>
+        <td><code>movie detail 200</code></td>
+        <td class="val-good">336</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr>
+<tr>
+        <td><small class="muted">01. Phim - Chi tiet &amp; View</small></td>
+        <td><code>movie episode detail 200</code></td>
+        <td class="val-good">336</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr>
+<tr>
+        <td><small class="muted">01. Phim - Chi tiet &amp; View</small></td>
+        <td><code>page-views play 202</code></td>
+        <td class="val-good">336</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr>
+<tr>
+        <td><small class="muted">01. Phim - Chi tiet &amp; View</small></td>
+        <td><code>movie views 202</code></td>
+        <td class="val-good">336</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr>
+<tr>
+        <td><small class="muted">01. Phim - Phat HLS + Edge verify</small></td>
+        <td><code>master.m3u8 200</code></td>
+        <td class="val-good">336</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr>
+<tr>
+        <td><small class="muted">01. Phim - Phat HLS + Edge verify</small></td>
+        <td><code>index.m3u8 200</code></td>
+        <td class="val-good">336</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr>
+<tr>
+        <td><small class="muted">01. Phim - Phat HLS + Edge verify</small></td>
+        <td><code>segment media 200</code></td>
+        <td class="val-good">4032</td>
+        <td class="muted">0</td>
+        <td>100.0%</td>
+      </tr></tbody>
+    </table>
+  </section>
+</div>
+</body>
+</html>

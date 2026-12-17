@@ -1,7 +1,7 @@
 import { sleep } from 'k6';
 import exec from 'k6/execution';
 import { resolveServiceConfig } from '../../../core/config/loader.ts';
-import { makeVuClientId, resolveSetupAuth } from '../../../core/auth/token-provider.ts';
+import { makeVuClientId, resolveSetupAuth, SetupAuthData } from '../../../core/auth/token-provider.ts';
 import { HttpClient } from '../../../core/clients/http-client.ts';
 import { createSharedJson } from '../../../core/data/loader.ts';
 import { buildSummaryHandler } from '../../../core/reporters/summary-reporter.ts';
@@ -20,11 +20,11 @@ const pageSlugs = createSharedJson<string>('rapdem-pages', open('../data/pages.j
 const placements = createSharedJson<string>('rapdem-placements', open('../data/placements.json'));
 
 export function setup() {
-  const token = resolveSetupAuth(cfg);
-  return { token };
+  const auth = resolveSetupAuth(cfg);
+  return { auth };
 }
 
-export default function (data: { token: string | null }) {
+export default function (data: { auth: SetupAuthData }) {
   const isSmoke = cfg.profile === 'smoke' || cfg.profile === 'vu1';
   const isFirstIter = exec.scenario.iterationInTest === 0;
 
@@ -33,7 +33,7 @@ export default function (data: { token: string | null }) {
   const runRefClick = isSmoke ? isFirstIter : Math.random() < 0.05;
   const runReport = isSmoke ? isFirstIter : cfg.includeReports && Math.random() < 0.02;
 
-  const client = new HttpClient(cfg, data.token);
+  const client = new HttpClient(cfg, data.auth);
   const clientId = makeVuClientId('k6_rapdem');
   const fallbackSlug = String(cfg.custom.fallbackSlug || 'naruto');
 

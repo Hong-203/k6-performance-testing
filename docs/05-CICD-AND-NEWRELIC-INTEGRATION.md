@@ -93,7 +93,7 @@ jobs:
           K6_OTEL_HEADERS: api-key=${{ secrets.NEW_RELIC_LICENSE_KEY }}
           OTEL_EXPORTER_OTLP_COMPRESSION: gzip
         run: |
-          mkdir -p reports
+          mkdir -p "reports/${{ inputs.service }}"
           OTEL_FLAG=""
           if [ "${{ inputs.enable-new-relic }}" = "true" ] && [ -n "${{ secrets.NEW_RELIC_LICENSE_KEY }}" ]; then
             OTEL_FLAG="-o opentelemetry"
@@ -110,7 +110,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: k6-report-${{ inputs.service }}-${{ inputs.env }}-${{ inputs.profile }}
-          path: reports/
+          path: |
+            reports/**/*.html
+            reports/**/*.json
           retention-days: 30
 ```
 

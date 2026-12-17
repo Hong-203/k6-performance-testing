@@ -109,6 +109,7 @@ interface FlowStat {
   med?: number;
   p90?: number;
   p95?: number;
+  p99?: number;
   max?: number;
   beP95?: number;
   beAvg?: number;
@@ -173,8 +174,10 @@ export function renderHtmlReport(data: any, meta: HtmlReportMeta): string {
   const checkFails = metrics.checks?.values?.fails ?? 0;
 
   const p95All = metrics.http_req_duration?.values?.['p(95)'];
+  const p99All = metrics.http_req_duration?.values?.['p(99)'];
   const avgAll = metrics.http_req_duration?.values?.avg;
   const p95Api = metrics['http_req_duration{kind:api}']?.values?.['p(95)'];
+  const p99Api = metrics['http_req_duration{kind:api}']?.values?.['p(99)'];
   const avgApi = metrics['http_req_duration{kind:api}']?.values?.avg;
   const p95Media = metrics['http_req_duration{kind:media}']?.values?.['p(95)'];
   const avgMedia = metrics['http_req_duration{kind:media}']?.values?.avg;
@@ -211,8 +214,11 @@ export function renderHtmlReport(data: any, meta: HtmlReportMeta): string {
 
   // Phân tích tự động điểm nghẽn cho phiên chạy này
   const hasMedia = maxMedia > 0;
-  const apiUnder500 = (p95Api ?? p95All ?? 0) < 500;
-  const apiUnder200 = (p95Api ?? p95All ?? 0) < 200;
+  const apiP95Val = p95Api ?? p95All ?? 0;
+  const apiP99Val = p99Api ?? p99All ?? 0;
+  const apiUnder500 = apiP95Val < 500;
+  const apiUnder200 = apiP95Val <= 200;
+  const apiUnder210 = apiP99Val <= 210;
   const diagnosisNotes: string[] = [];
   if (failedGates === 0 && failRate < 0.01) {
     diagnosisNotes.push(
@@ -258,6 +264,7 @@ export function renderHtmlReport(data: any, meta: HtmlReportMeta): string {
       med: dur.med,
       p90: dur['p(90)'],
       p95: dur['p(95)'],
+      p99: dur['p(99)'],
       max: dur.max,
       beP95: be['p(95)'],
       beAvg: be.avg,
@@ -267,22 +274,23 @@ export function renderHtmlReport(data: any, meta: HtmlReportMeta): string {
   const flowRowsHtml = flowStats
     .map((f) => {
       if (!f.max || f.max === 0) {
-        return `<tr><td><strong>${escapeHtml(f.flow)}</strong></td><td colspan="6" class="muted">Không phát sinh request trong lần chạy này</td></tr>`;
+        return `<tr><td><strong>${escapeHtml(f.flow)}</strong></td><td colspan="7" class="muted">Không phát sinh request trong lần chạy này</td></tr>`;
       }
       const p95 = f.p95 ?? 0;
-      const avg = f.avg ?? 0;
+      const p99 = f.p99 ?? 0;
       const badge =
-        p95 < 200
-          ? '<span class="badge badge-ok">&lt; 200ms (p95)</span>'
-          : avg < 200
-            ? '<span class="badge badge-info">&lt; 200ms (avg)</span>'
-            : '<span class="badge badge-warn">&ge; 200ms</span>';
+        p95 <= 200 && p99 <= 210
+          ? '<span class="badge badge-ok">Đạt &le; 200ms / p99 &le; 210ms</span>'
+          : p95 <= 210
+            ? '<span class="badge badge-info">Cảnh báo (200–210ms)</span>'
+            : '<span class="badge badge-warn">Vượt &gt; 210ms</span>';
       return `<tr>
         <td><strong>${escapeHtml(f.flow)}</strong></td>
         <td>${badge}</td>
         <td>${fmtMs(f.avg)}</td>
         <td>${fmtMs(f.med)}</td>
         <td><strong>${fmtMs(f.p95)}</strong></td>
+        <td><strong>${fmtMs(f.p99)}</strong></td>
         <td>${fmtMs(f.max)}</td>
         <td>${typeof f.beP95 === 'number' && f.max > 0 ? `${fmtMs(f.beP95)} <small class="muted">(avg ${fmtMs(f.beAvg)})</small>` : '<span class="muted">-</span>'}</td>
       </tr>`;
@@ -388,8 +396,8 @@ export function renderHtmlReport(data: any, meta: HtmlReportMeta): string {
     </div>
     <div class="kpi">
       <div class="kpi-label">Độ trễ API JSON (<code>kind:api</code>)</div>
-      <div class="kpi-val ${apiUnder200 ? 'val-good' : apiUnder500 ? 'val-mid' : 'val-bad'}">${fmtMs(p95Api ?? p95All)} <small style="font-size:13px;font-weight:400">(p95)</small></div>
-      <div class="kpi-sub">avg: ${fmtMs(avgApi ?? avgAll)}${hasMedia ? ` · Media p95: ${fmtMs(p95Media)}` : ''}</div>
+      <div class="kpi-val ${apiUnder200 && apiUnder210 ? 'val-good' : apiUnder500 ? 'val-mid' : 'val-bad'}">${fmtMs(p95Api ?? p95All)} <small style="font-size:13px;font-weight:400">(p95)</small></div>
+      <div class="kpi-sub">p99: ${fmtMs(p99Api ?? p99All)} · avg: ${fmtMs(avgApi ?? avgAll)}${hasMedia ? ` · Media p95: ${fmtMs(p95Media)}` : ''}</div>
     </div>
     <div class="kpi">
       <div class="kpi-label">Backend App (<code>Server-Timing</code>) &amp; Băng thông</div>
@@ -452,8 +460,8 @@ export function renderHtmlReport(data: any, meta: HtmlReportMeta): string {
         <tr>
           <td><strong>Độ trễ API JSON</strong> (<code>kind:api</code>)</td>
           <td>avg <strong>${fmtMs(avgApi ?? avgAll)}</strong></td>
-          <td>p95: <strong>${fmtMs(p95Api ?? p95All)}</strong></td>
-          <td>${apiUnder200 ? '<span class="badge badge-ok">&lt; 200ms</span>' : apiUnder500 ? '<span class="badge badge-info">&lt; 500ms</span>' : '<span class="badge badge-warn">Chậm</span>'}</td>
+          <td>p95: <strong>${fmtMs(p95Api ?? p95All)}</strong> · p99: <strong>${fmtMs(p99Api ?? p99All)}</strong></td>
+          <td>${apiUnder200 && apiUnder210 ? '<span class="badge badge-ok">Đạt &le; 200ms / p99 &le; 210ms</span>' : apiUnder500 ? '<span class="badge badge-warn">Vượt SLA 200/210ms</span>' : '<span class="badge badge-warn">Chậm</span>'}</td>
         </tr>
         ${
           hasMedia
@@ -489,21 +497,22 @@ export function renderHtmlReport(data: any, meta: HtmlReportMeta): string {
   </div>
 
   <section class="card">
-    <h2>5. Thống kê theo từng Nhóm Chức năng / Flow &amp; Mốc &lt; 200ms</h2>
+    <h2>5. Thống kê theo từng Nhóm Chức năng / Flow &amp; Mốc SLA &le; 200ms (Max 210ms)</h2>
     <table>
       <thead>
         <tr>
           <th>Flow / Nhóm chức năng</th>
-          <th>Đánh giá &lt; 200ms</th>
+          <th>Đánh giá SLA (&le;200 / &le;210ms)</th>
           <th>avg</th>
           <th>med</th>
           <th>p(95)</th>
+          <th>p(99)</th>
           <th>max</th>
           <th>Backend App p(95)</th>
         </tr>
       </thead>
       <tbody>
-        ${flowRowsHtml || '<tr><td colspan="7" class="muted">Chưa cấu hình flows trong config/index.ts</td></tr>'}
+        ${flowRowsHtml || '<tr><td colspan="8" class="muted">Chưa cấu hình flows trong config/index.ts</td></tr>'}
       </tbody>
     </table>
   </section>

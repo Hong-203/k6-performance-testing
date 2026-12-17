@@ -5,8 +5,10 @@ export type EnvName = 'dev' | 'staging' | 'uat' | 'prod';
 export type ProfileName =
   | 'vu1'
   | 'smoke'
+  | 'load5'
   | 'load'
   | 'load30'
+  | 'load50'
   | 'load100'
   | 'load150'
   | 'stress'
@@ -28,6 +30,17 @@ export type AuthConfig =
       tokenPath: string;
       headerName?: string;
       prefix?: string;
+    }
+  | {
+      type: 'session-csrf';
+      loginPath: string;
+      mePath?: string;
+      emailEnv?: string;
+      passwordEnv?: string;
+      cookieName?: string;
+      csrfHeader?: string;
+      sessionEnv?: string;
+      csrfEnv?: string;
     };
 
 export interface ServiceEnvConfig {

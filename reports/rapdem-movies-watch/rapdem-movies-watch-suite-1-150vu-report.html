@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01. Phim — Báo cáo tổng hợp 1, 50, 100, 150 VUs</title>
+  <style>
+    :root { --bg:#0b1120; --card:#111827; --card2:#162033; --border:#1f2937; --text:#f1f5f9; --muted:#94a3b8; --green:#22c55e; --amber:#f59e0b; --red:#ef4444; --blue:#38bdf8; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; padding:24px; }
+    .container { max-width:1280px; margin:0 auto; }
+    .header { background:linear-gradient(135deg,#1e293b,#0f172a); border:1px solid var(--border); border-radius:14px; padding:22px 26px; margin-bottom:20px; }
+    .header h1 { margin:0 0 8px; font-size:22px; }
+    .meta { display:flex; flex-wrap:wrap; gap:10px; font-size:13px; color:var(--muted); }
+    .pill { background:#1e293b; border:1px solid #334155; padding:3px 10px; border-radius:999px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:20px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+    .kpi-label { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px; }
+    .kpi-val { font-size:24px; font-weight:700; margin:6px 0 4px; }
+    .kpi-sub { font-size:12.5px; color:var(--muted); }
+    .val-good { color:var(--green); } .val-mid { color:var(--amber); } .val-bad { color:var(--red); }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; }
+    .subcard { background:var(--card2); border:1px solid #263248; border-radius:10px; padding:16px; margin-bottom:14px; }
+    .card h2 { margin:0 0 14px; font-size:16.5px; color:#e2e8f0; border-bottom:1px solid var(--border); padding-bottom:8px; }
+    .two-col { display:grid; grid-template-columns:1.25fr 1fr; gap:18px; }
+    @media (max-width:960px) { .two-col { grid-template-columns:1fr; } }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; background:rgba(15,23,42,.55); font-size:12px; }
+    tr:hover td { background:rgba(255,255,255,.02); }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11.5px; font-weight:600; }
+    .badge-ok { background:rgba(34,197,94,.16); color:#4ade80; border:1px solid rgba(34,197,94,.3); }
+    .badge-warn { background:rgba(239,68,68,.16); color:#f87171; border:1px solid rgba(239,68,68,.3); }
+    .badge-info { background:rgba(245,158,11,.16); color:#fbbf24; border:1px solid rgba(245,158,11,.3); }
+    .muted { color:var(--muted); }
+    code { background:#0f172a; padding:2px 6px; border-radius:5px; font-size:12px; color:#93c5fd; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>01. Phim — Báo cáo tổng hợp 1, 50, 100, 150 VUs</h1>
+    <div class="meta">
+      <span class="pill">Service: <strong>rapdem-movies-watch</strong></span>
+      <span class="pill">Env: <strong>dev</strong></span>
+      <span class="pill">Dải tải: <strong>1 &rarr; 150 VUs</strong> (4 mức)</span>
+      <span class="pill">SLA API: <strong>p(95) &le; 200ms · p(99) &le; 210ms</strong></span>
+      <span class="pill">Thời gian xuất: 08:55:36 17/12/2026</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="kpi">
+      <div class="kpi-label">Tổng số Requests</div>
+      <div class="kpi-val">46,481</div>
+      <div class="kpi-sub">Tổng dung lượng tải: 25.76 GB</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Tỷ lệ lỗi HTTP cao nhất</div>
+      <div class="kpi-val val-good">0.00%</div>
+      <div class="kpi-sub">Mục tiêu &lt; 1.00% ở mọi mức VU</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">API JSON p(95) (1 VU &rarr; 150 VU)</div>
+      <div class="kpi-val val-bad">515.4 ms &rarr; 704.6 ms</div>
+      <div class="kpi-sub">p(99) mức 150 VU: 1.11 s (mốc &le; 210ms)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Backend Server-Timing p(95)</div>
+      <div class="kpi-val val-good">70.9 ms <small style="font-size:13px;font-weight:400">(max)</small></div>
+      <div class="kpi-sub">Thời gian xử lý nội bộ trên server</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>1. Bảng Tổng hợp So sánh theo từng mức VUs (1 &rarr; 150 VU)</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Mức tải (VUs)</th>
+            <th>Thời lượng</th>
+            <th>Requests (RPS)</th>
+            <th>Lỗi HTTP</th>
+            <th>Checks</th>
+            <th>API avg</th>
+            <th>API p(95)</th>
+            <th>API p(99)</th>
+            <th>API max</th>
+            <th>Backend p(95)</th>
+            <th>Media p(95)</th>
+            <th>Đánh giá SLA</th>
+            <th>Báo cáo lẻ</th>
+          </tr>
+        </thead>
+        <tbody><tr>
+        <td><strong>1 VU</strong> <small class="muted">(vu1)</small></td>
+        <td>124s</td>
+        <td><strong>92</strong> <small class="muted">(0.7/s)</small></td>
+        <td>0.00%</td>
+        <td>100.00%</td>
+        <td>218.9 ms</td>
+        <td><strong>515.4 ms</strong></td>
+        <td><strong>665.1 ms</strong></td>
+        <td>761.7 ms</td>
+        <td>70.9 ms</td>
+        <td>1.08 s</td>
+        <td><span class="badge badge-warn">Vượt &gt; 210ms</span> <span class="badge badge-warn">Vượt 2 gate</span></td>
+        <td><a href="./rapdem-movies-watch-dev-vu1-20261215-135652-report.html" style="color:#60a5fa;text-decoration:none;font-weight:600">Xem chi tiết &rarr;</a></td>
+      </tr>
+<tr>
+        <td><strong>50 VU</strong> <small class="muted">(load50)</small></td>
+        <td>226s</td>
+        <td><strong>7,728</strong> <small class="muted">(34.2/s)</small></td>
+        <td>0.00%</td>
+        <td>100.00%</td>
+        <td>203.4 ms</td>
+        <td><strong>469.3 ms</strong></td>
+        <td><strong>668.4 ms</strong></td>
+        <td>1.77 s</td>
+        <td>31.8 ms</td>
+        <td>324.1 ms</td>
+        <td><span class="badge badge-warn">Vượt &gt; 210ms</span> <span class="badge badge-warn">Vượt 2 gate</span></td>
+        <td><a href="./rapdem-movies-watch-dev-load50-20261215-140139-report.html" style="color:#60a5fa;text-decoration:none;font-weight:600">Xem chi tiết &rarr;</a></td>
+      </tr>
+<tr>
+        <td><strong>100 VU</strong> <small class="muted">(load100)</small></td>
+        <td>248s</td>
+        <td><strong>15,686</strong> <small class="muted">(63.1/s)</small></td>
+        <td>0.00%</td>
+        <td>100.00%</td>
+        <td>229.4 ms</td>
+        <td><strong>502.0 ms</strong></td>
+        <td><strong>873.5 ms</strong></td>
+        <td>2.00 s</td>
+        <td>31.6 ms</td>
+        <td>579.8 ms</td>
+        <td><span class="badge badge-warn">Vượt &gt; 210ms</span> <span class="badge badge-warn">Vượt 2 gate</span></td>
+        <td><a href="./rapdem-movies-watch-dev-load100-20261215-140559-report.html" style="color:#60a5fa;text-decoration:none;font-weight:600">Xem chi tiết &rarr;</a></td>
+      </tr>
+<tr>
+        <td><strong>150 VU</strong> <small class="muted">(load150)</small></td>
+        <td>298s</td>
+        <td><strong>22,975</strong> <small class="muted">(77.1/s)</small></td>
+        <td>0.00%</td>
+        <td>100.00%</td>
+        <td>333.1 ms</td>
+        <td><strong>704.6 ms</strong></td>
+        <td><strong>1.11 s</strong></td>
+        <td>17.78 s</td>
+        <td>30.8 ms</td>
+        <td>2.09 s</td>
+        <td><span class="badge badge-warn">Vượt &gt; 210ms</span> <span class="badge badge-warn">Vượt 2 gate</span></td>
+        <td><a href="./rapdem-movies-watch-dev-load150-20261215-141213-report.html" style="color:#60a5fa;text-decoration:none;font-weight:600">Xem chi tiết &rarr;</a></td>
+      </tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="two-col">
+    <section class="card">
+      <h2>2. Biểu đồ So sánh Độ trễ p(95) &amp; p(99) theo VUs (ms)</h2>
+      <p class="muted" style="font-size:12.5px;margin-top:0">Cột xanh lá: Backend p(95) · Cột giữa: API p(95) · Cột phải: API p(99). Đường nét đứt: 200ms và 210ms.</p>
+      <svg viewBox="0 0 760 270" width="100%" height="270">
+    <line x1="62" y1="26" x2="62" y2="224" stroke="#334155"/>
+    <line x1="62" y1="224" x2="734" y2="224" stroke="#334155"/>
+    <line x1="62" y1="192.1" x2="734" y2="192.1" stroke="#22c55e" stroke-dasharray="4,4"/>
+    <text x="56" y="196.1" text-anchor="end" fill="#4ade80" font-size="10">200ms</text>
+    <line x1="62" y1="190.5" x2="734" y2="190.5" stroke="#f59e0b" stroke-dasharray="2,3"/>
+    <text x="734" y="185.5" text-anchor="end" fill="#fbbf24" font-size="10">Max 210ms</text>
+    
+        <rect x="103.0" y="212.7" width="26" height="11.3" rx="3" fill="#10b981"><title>1 VU · Backend p95: 70.9 ms</title></rect>
+        <text x="116.0" y="208.7" text-anchor="middle" fill="#6ee7b7" font-size="9.5">71</text>
+        <rect x="133.0" y="141.9" width="26" height="82.1" rx="3" fill="#ef4444"><title>1 VU · API p95: 515.4 ms</title></rect>
+        <text x="146.0" y="137.9" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="600">515</text>
+        <rect x="163.0" y="118.0" width="26" height="106.0" rx="3" fill="#f43f5e"><title>1 VU · API p99: 665.1 ms</title></rect>
+        <text x="176.0" y="114.0" text-anchor="middle" fill="#cbd5e1" font-size="9.5">665</text>
+        <text x="146.0" y="252" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">1 VU (vu1)</text>
+      
+        <rect x="271.0" y="218.9" width="26" height="5.1" rx="3" fill="#10b981"><title>50 VU · Backend p95: 31.8 ms</title></rect>
+        <text x="284.0" y="214.9" text-anchor="middle" fill="#6ee7b7" font-size="9.5">32</text>
+        <rect x="301.0" y="149.2" width="26" height="74.8" rx="3" fill="#ef4444"><title>50 VU · API p95: 469.3 ms</title></rect>
+        <text x="314.0" y="145.2" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="600">469</text>
+        <rect x="331.0" y="117.5" width="26" height="106.5" rx="3" fill="#f43f5e"><title>50 VU · API p99: 668.4 ms</title></rect>
+        <text x="344.0" y="113.5" text-anchor="middle" fill="#cbd5e1" font-size="9.5">668</text>
+        <text x="314.0" y="252" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">50 VU (load50)</text>
+      
+        <rect x="439.0" y="219.0" width="26" height="5.0" rx="3" fill="#10b981"><title>100 VU · Backend p95: 31.6 ms</title></rect>
+        <text x="452.0" y="215.0" text-anchor="middle" fill="#6ee7b7" font-size="9.5">32</text>
+        <rect x="469.0" y="144.0" width="26" height="80.0" rx="3" fill="#ef4444"><title>100 VU · API p95: 502.0 ms</title></rect>
+        <text x="482.0" y="140.0" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="600">502</text>
+        <rect x="499.0" y="84.8" width="26" height="139.2" rx="3" fill="#f43f5e"><title>100 VU · API p99: 873.5 ms</title></rect>
+        <text x="512.0" y="80.8" text-anchor="middle" fill="#cbd5e1" font-size="9.5">874</text>
+        <text x="482.0" y="252" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">100 VU (load100)</text>
+      
+        <rect x="607.0" y="219.1" width="26" height="4.9" rx="3" fill="#10b981"><title>150 VU · Backend p95: 30.8 ms</title></rect>
+        <text x="620.0" y="215.1" text-anchor="middle" fill="#6ee7b7" font-size="9.5">31</text>
+        <rect x="637.0" y="111.7" width="26" height="112.3" rx="3" fill="#ef4444"><title>150 VU · API p95: 704.6 ms</title></rect>
+        <text x="650.0" y="107.7" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="600">705</text>
+        <rect x="667.0" y="47.2" width="26" height="176.8" rx="3" fill="#f43f5e"><title>150 VU · API p99: 1.11 s</title></rect>
+        <text x="680.0" y="43.2" text-anchor="middle" fill="#cbd5e1" font-size="9.5">1110</text>
+        <text x="650.0" y="252" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">150 VU (load150)</text>
+      
+  </svg>
+    </section>
+    <section class="card">
+      <h2>3. Biểu đồ Thông lượng (Requests / giây)</h2>
+      <p class="muted" style="font-size:12.5px;margin-top:0">Mức tải xử lý thực tế ở từng bậc VUs.</p>
+      <svg viewBox="0 0 560 270" width="100%" height="270">
+    <line x1="54" y1="26" x2="54" y2="224" stroke="#334155"/>
+    <line x1="54" y1="224" x2="536" y2="224" stroke="#334155"/>
+    
+        <rect x="87.3" y="220.0" width="54" height="4.0" rx="5" fill="#6366f1"><title>1 VU: 0.74 req/s (92 requests)</title></rect>
+        <text x="114.3" y="214.0" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">0.7 rps</text>
+        <text x="114.3" y="252" text-anchor="middle" fill="#cbd5e1" font-size="11">1 VU</text>
+      
+        <rect x="207.8" y="149.6" width="54" height="74.4" rx="5" fill="#6366f1"><title>50 VU: 34.16 req/s (7728 requests)</title></rect>
+        <text x="234.8" y="143.6" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">34.2 rps</text>
+        <text x="234.8" y="252" text-anchor="middle" fill="#cbd5e1" font-size="11">50 VU</text>
+      
+        <rect x="328.3" y="86.5" width="54" height="137.5" rx="5" fill="#6366f1"><title>100 VU: 63.15 req/s (15686 requests)</title></rect>
+        <text x="355.3" y="80.5" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">63.1 rps</text>
+        <text x="355.3" y="252" text-anchor="middle" fill="#cbd5e1" font-size="11">100 VU</text>
+      
+        <rect x="448.8" y="56.2" width="54" height="167.8" rx="5" fill="#6366f1"><title>150 VU: 77.06 req/s (22975 requests)</title></rect>
+        <text x="475.8" y="50.2" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">77.1 rps</text>
+        <text x="475.8" y="252" text-anchor="middle" fill="#cbd5e1" font-size="11">150 VU</text>
+      
+  </svg>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>4. Chi tiết từng Flow &amp; Quality Gates ở mỗi mức VU</h2>
+    <div class="subcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div><strong style="font-size:15px">1 VU (vu1)</strong> · 92 requests · 47.0 MB</div>
+          <div><a href="./rapdem-movies-watch-dev-vu1-20261215-135652-report.html" style="color:#60a5fa;text-decoration:none;font-size:13px">Mở báo cáo riêng 1 VU &rarr;</a></div>
+        </div>
+        <div style="margin-bottom:10px"><span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:movie-detail} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:movies-browse} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:media} (p(95)&lt;6000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:hls-watch-long} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_failed (rate&lt;0.01): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:movie-detail} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:hls-watch-long} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:movies-browse} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">checks (rate&gt;0.99): PASS</span> <span class="badge badge-warn" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:api} (p(95)&lt;=200): FAIL</span> <span class="badge badge-warn" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:api} (p(99)&lt;=210): FAIL</span></div>
+        <table>
+          <thead><tr><th>Flow</th><th>SLA (&le;200 / &le;210ms)</th><th>avg</th><th>med</th><th>p(95)</th><th>p(99)</th><th>max</th><th>Backend p(95)</th></tr></thead>
+          <tbody><tr>
+            <td><code>movie-detail</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>180.8 ms</td>
+            <td>155.3 ms</td>
+            <td><strong>300.2 ms</strong></td>
+            <td><strong>355.8 ms</strong></td>
+            <td>369.7 ms</td>
+            <td>17.2 ms</td>
+          </tr>
+<tr>
+            <td><code>movies-browse</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>198.2 ms</td>
+            <td>165.7 ms</td>
+            <td><strong>398.4 ms</strong></td>
+            <td><strong>460.5 ms</strong></td>
+            <td>476.0 ms</td>
+            <td>9.5 ms</td>
+          </tr>
+<tr>
+            <td><code>hls-watch-long</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>369.6 ms</td>
+            <td>144.7 ms</td>
+            <td><strong>1.05 s</strong></td>
+            <td><strong>1.48 s</strong></td>
+            <td>1.54 s</td>
+            <td>91.0 ms</td>
+          </tr></tbody>
+        </table>
+      </div>
+<div class="subcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div><strong style="font-size:15px">50 VU (load50)</strong> · 7,728 requests · 4.36 GB</div>
+          <div><a href="./rapdem-movies-watch-dev-load50-20261215-140139-report.html" style="color:#60a5fa;text-decoration:none;font-size:13px">Mở báo cáo riêng 50 VU &rarr;</a></div>
+        </div>
+        <div style="margin-bottom:10px"><span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_failed (rate&lt;0.01): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:movies-browse} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:media} (p(95)&lt;6000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:movie-detail} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:movies-browse} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">checks (rate&gt;0.99): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:movie-detail} (p(95)&lt;60000): PASS</span> <span class="badge badge-warn" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:api} (p(95)&lt;=200): FAIL</span> <span class="badge badge-warn" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:api} (p(99)&lt;=210): FAIL</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:hls-watch-long} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:hls-watch-long} (p(95)&lt;60000): PASS</span></div>
+        <table>
+          <thead><tr><th>Flow</th><th>SLA (&le;200 / &le;210ms)</th><th>avg</th><th>med</th><th>p(95)</th><th>p(99)</th><th>max</th><th>Backend p(95)</th></tr></thead>
+          <tbody><tr>
+            <td><code>movie-detail</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>192.5 ms</td>
+            <td>153.2 ms</td>
+            <td><strong>444.3 ms</strong></td>
+            <td><strong>528.1 ms</strong></td>
+            <td>774.9 ms</td>
+            <td>19.7 ms</td>
+          </tr>
+<tr>
+            <td><code>movies-browse</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>182.1 ms</td>
+            <td>146.9 ms</td>
+            <td><strong>408.0 ms</strong></td>
+            <td><strong>543.3 ms</strong></td>
+            <td>1.11 s</td>
+            <td>8.4 ms</td>
+          </tr>
+<tr>
+            <td><code>hls-watch-long</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>170.8 ms</td>
+            <td>127.3 ms</td>
+            <td><strong>401.4 ms</strong></td>
+            <td><strong>787.9 ms</strong></td>
+            <td>4.94 s</td>
+            <td>85.0 ms</td>
+          </tr></tbody>
+        </table>
+      </div>
+<div class="subcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div><strong style="font-size:15px">100 VU (load100)</strong> · 15,686 requests · 8.66 GB</div>
+          <div><a href="./rapdem-movies-watch-dev-load100-20261215-140559-report.html" style="color:#60a5fa;text-decoration:none;font-size:13px">Mở báo cáo riêng 100 VU &rarr;</a></div>
+        </div>
+        <div style="margin-bottom:10px"><span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:media} (p(95)&lt;6000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_failed (rate&lt;0.01): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:movie-detail} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:movies-browse} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:movie-detail} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:hls-watch-long} (p(95)&lt;60000): PASS</span> <span class="badge badge-warn" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:api} (p(95)&lt;=200): FAIL</span> <span class="badge badge-warn" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:api} (p(99)&lt;=210): FAIL</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:hls-watch-long} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:movies-browse} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">checks (rate&gt;0.99): PASS</span></div>
+        <table>
+          <thead><tr><th>Flow</th><th>SLA (&le;200 / &le;210ms)</th><th>avg</th><th>med</th><th>p(95)</th><th>p(99)</th><th>max</th><th>Backend p(95)</th></tr></thead>
+          <tbody><tr>
+            <td><code>movies-browse</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>203.5 ms</td>
+            <td>169.5 ms</td>
+            <td><strong>414.6 ms</strong></td>
+            <td><strong>604.4 ms</strong></td>
+            <td>1.83 s</td>
+            <td>8.7 ms</td>
+          </tr>
+<tr>
+            <td><code>movie-detail</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>212.2 ms</td>
+            <td>174.5 ms</td>
+            <td><strong>434.8 ms</strong></td>
+            <td><strong>572.6 ms</strong></td>
+            <td>2.00 s</td>
+            <td>19.8 ms</td>
+          </tr>
+<tr>
+            <td><code>hls-watch-long</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>254.7 ms</td>
+            <td>182.5 ms</td>
+            <td><strong>618.2 ms</strong></td>
+            <td><strong>1.06 s</strong></td>
+            <td>5.27 s</td>
+            <td>80.3 ms</td>
+          </tr></tbody>
+        </table>
+      </div>
+<div class="subcard">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <div><strong style="font-size:15px">150 VU (load150)</strong> · 22,975 requests · 12.69 GB</div>
+          <div><a href="./rapdem-movies-watch-dev-load150-20261215-141213-report.html" style="color:#60a5fa;text-decoration:none;font-size:13px">Mở báo cáo riêng 150 VU &rarr;</a></div>
+        </div>
+        <div style="margin-bottom:10px"><span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:movies-browse} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:movie-detail} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_failed (rate&lt;0.01): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:movie-detail} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{flow:hls-watch-long} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:movies-browse} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">backend_app_dur{flow:hls-watch-long} (p(95)&lt;60000): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">checks (rate&gt;0.99): PASS</span> <span class="badge badge-ok" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:media} (p(95)&lt;6000): PASS</span> <span class="badge badge-warn" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:api} (p(95)&lt;=200): FAIL</span> <span class="badge badge-warn" style="margin-right:6px;margin-bottom:4px">http_req_duration{kind:api} (p(99)&lt;=210): FAIL</span></div>
+        <table>
+          <thead><tr><th>Flow</th><th>SLA (&le;200 / &le;210ms)</th><th>avg</th><th>med</th><th>p(95)</th><th>p(99)</th><th>max</th><th>Backend p(95)</th></tr></thead>
+          <tbody><tr>
+            <td><code>movies-browse</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>301.0 ms</td>
+            <td>269.9 ms</td>
+            <td><strong>586.7 ms</strong></td>
+            <td><strong>815.8 ms</strong></td>
+            <td>3.41 s</td>
+            <td>10.0 ms</td>
+          </tr>
+<tr>
+            <td><code>movie-detail</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>304.3 ms</td>
+            <td>268.0 ms</td>
+            <td><strong>602.9 ms</strong></td>
+            <td><strong>816.7 ms</strong></td>
+            <td>3.30 s</td>
+            <td>21.4 ms</td>
+          </tr>
+<tr>
+            <td><code>hls-watch-long</code></td>
+            <td><span class="badge badge-warn">Vượt &gt; 210ms</span></td>
+            <td>676.3 ms</td>
+            <td>435.9 ms</td>
+            <td><strong>1.97 s</strong></td>
+            <td><strong>3.43 s</strong></td>
+            <td>25.56 s</td>
+            <td>75.3 ms</td>
+          </tr></tbody>
+        </table>
+      </div>
+  </section>
+</div>
+</body>
+</html>

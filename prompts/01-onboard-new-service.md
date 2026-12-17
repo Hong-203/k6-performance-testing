@@ -37,7 +37,7 @@ Hãy onboard một service mới vào framework kiểm thử hiệu năng `k6-pe
 ### 2. Yêu cầu kỹ thuật bắt buộc
 1. **Đọc tài nguyên đầu vào trong `resources/` trước** (OpenAPI JSON/YAML tại `resources/openapi/`, Postman tại `resources/postman/`, payload mẫu tại `resources/samples/`) để trích xuất chính xác path, method, schema, header, rate-limit và status code.
 2. **Không sửa code trong `core/`** trừ khi thật sự thiếu tính năng dùng chung (nếu cần, giải thích rõ trước).
-3. Có thể chạy `node scripts/new-service.mjs --name <service> --openapi resources/openapi/<file>.json` để dựng khung ban đầu từ `services/_template/` (hoặc tạo đầy đủ cấu trúc chuẩn):
+3. Có thể chạy `node scripts/new-service.mjs --name <service> --openapi resources/openapi/<file>.json` để dựng khung ban đầu từ `services/_template/` (CLI tự tạo luôn thư mục `reports/<service>/`; nếu tạo tay thì nhớ tạo sẵn `reports/<service>/.gitkeep` vì k6 `handleSummary` không tự tạo thư mục con):
    - `services/<service>/config/index.ts`: Khai báo `ServiceDefinition` đầy đủ `envs`, `flows` (liệt kê tất cả tên `flow` dùng trong `HttpClient` để báo cáo HTML tự động tách bảng độ trễ & đánh giá `< 200ms` theo từng chức năng), `thresholds`, `auth`, `custom`. **Tuyệt đối không hardcode secret/password/token thật vào file** (dùng `__ENV` hoặc `tokenEnv`).
    - `services/<service>/data/*.json` (hoặc `.csv`): Nạp qua `createSharedJson` / `createSharedCsv` (`SharedArray`) ở init context bằng `open('../data/...')`.
    - `services/<service>/flows/*.flow.ts`: Mọi request đi qua `HttpClient` (`core/clients/http-client.ts`), bắt buộc gắn `tagName` đã chuẩn hóa (ví dụ `GET /orders/{id}`, **không** đưa ID động vào `tagName`), đặt đúng `flow` (khớp với mảng `flows` trong `config/index.ts`), `kind`, `expectedRateLimit` (nếu có 429) và `absolutePath` (nếu không đi qua `apiPrefix`).
@@ -48,6 +48,7 @@ Hãy onboard một service mới vào framework kiểm thử hiệu năng `k6-pe
    - `.github/workflows/perf-nightly.yml` (thêm vào `matrix.include`, đặt comment hoặc bật tùy môi trường).
 4. **Kiểm chứng bắt buộc trước khi kết thúc**:
    - Chạy `npm run typecheck` (`tsc --noEmit`) đạt 0 lỗi.
-   - Chạy thực tế tại thư mục gốc `k6 run -e ENV=dev -e PROFILE=vu1 services/<service>/scenarios/main.test.ts` (hoặc `VUS=1 DURATION=5s` nếu được phép bắn vào môi trường dev), xác nhận **100% checks pass, 0% `http_req_failed`**, và báo cáo HTML + JSON được tạo trong `reports/`.
+   - Chạy thực tế tại thư mục gốc `k6 run -e ENV=dev -e PROFILE=vu1 services/<service>/scenarios/main.test.ts` (hoặc `VUS=1 DURATION=5s` nếu được phép bắn vào môi trường dev), xác nhận **100% checks pass, 0% `http_req_failed`**, và báo cáo HTML + JSON được tạo trong `reports/<service>/`.
+   - Nếu bài test có nhiều mức tải (ví dụ 1, 50, 100, 150 VUs), thêm script tổng hợp vào `package.json` gọi `scripts/generate-suite-report.mjs` xuất ra `reports/<service>/<service>-suite-...-report.html`.
    - Liệt kê các file đã tạo/sửa và các lệnh chạy local + CI tương ứng.
 ```

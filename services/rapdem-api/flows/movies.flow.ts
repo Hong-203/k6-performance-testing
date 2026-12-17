@@ -11,23 +11,55 @@ export interface MovieDetailResult {
 export function runMoviesSearchFlow(
   client: HttpClient,
   keywords: string[],
-  runRefClick: boolean
-): void {
+  runRefClick: boolean,
+  flowName = 'movies-search'
+): string[] {
+  const discoveredSlugs: string[] = [];
+
   group('01. Phim - Danh sach & Tim kiem', () => {
-    const resList = client.get('/movies?page=1&limit=24&sort=updated', {
-      tagName: 'GET /movies (list)',
-      flow: 'movies-search',
+    const resHealth = client.get('/health', {
+      tagName: 'GET /health',
+      flow: flowName,
       kind: 'api',
     });
-    check(resList, { 'movies list 200': (r) => r.status === 200 });
+    check(resHealth, { 'health 200': (r) => r.status === 200 });
+
+    const resList = client.get('/movies?page=1&pageSize=24&sort=updated&fields=card', {
+      tagName: 'GET /movies (list)',
+      flow: flowName,
+      kind: 'api',
+    });
+    const okList = check(resList, { 'movies list 200': (r) => r.status === 200 });
+    if (okList) {
+      try {
+        const items = (resList.json() as any)?.items || [];
+        for (const it of items) {
+          if (it?.slug) discoveredSlugs.push(it.slug);
+        }
+      } catch (_) {}
+    }
 
     const q = pickRandom(keywords);
-    const resSearch = client.get(`/movies?q=${encodeURIComponent(q)}&sort=views&page=1&limit=12`, {
+    const resSuggest = client.get(`/movies/suggest?q=${encodeURIComponent(q)}&pageSize=8`, {
+      tagName: 'GET /movies/suggest',
+      flow: flowName,
+      kind: 'api',
+    });
+    check(resSuggest, { 'movies suggest 200': (r) => r.status === 200 });
+
+    const resSearch = client.get(`/movies?q=${encodeURIComponent(q)}&sort=views&page=1&pageSize=12`, {
       tagName: 'GET /movies?q= (search)',
-      flow: 'movies-search',
+      flow: flowName,
       kind: 'api',
     });
     check(resSearch, { 'movies search 200': (r) => r.status === 200 });
+
+    const resRandom = client.get('/movies/random', {
+      tagName: 'GET /movies/random',
+      flow: flowName,
+      kind: 'api',
+    });
+    check(resRandom, { 'movies random 200': (r) => r.status === 200 });
 
     if (runRefClick) {
       const resRef = client.post(
@@ -35,7 +67,7 @@ export function runMoviesSearchFlow(
         { code: 'K6TEST01' },
         {
           tagName: 'POST /ref-clicks',
-          flow: 'movies-search',
+          flow: flowName,
           kind: 'api',
           expectedRateLimit: true,
         }
@@ -43,6 +75,8 @@ export function runMoviesSearchFlow(
       check(resRef, { 'ref-clicks 204 or 429': (r) => r.status === 204 || r.status === 429 });
     }
   });
+
+  return discoveredSlugs;
 }
 
 export function runMovieDetailFlow(
@@ -66,6 +100,28 @@ export function runMovieDetailFlow(
       const movie = resDetail.json() as any;
       movieId = movie?.id || slug;
 
+      // Nếu là phim bộ có danh sách tập, gọi API chi tiết 1 tập (API-04)
+      const seasons: any[] = Array.isArray(movie?.seasons) ? movie.seasons : [];
+      const firstEp = seasons[0]?.episodes?.[0];
+      if (firstEp?.id) {
+        const resEp = client.get(`/movies/${movieId}/episodes/${firstEp.id}`, {
+          tagName: 'GET /movies/{id}/episodes/{episodeId}',
+          flow: 'movie-detail',
+          kind: 'api',
+        });
+        const okEp = check(resEp, { 'movie episode detail 200': (r) => r.status === 200 });
+        if (okEp) {
+          try {
+            const epSources: any[] = (resEp.json() as any)?.sources || [];
+            const epHls = epSources.find((s) => {
+              const u = s?.url || s?.allowedEmbedUrl || '';
+              return typeof u === 'string' && u.startsWith('/api/v1/hls/play/');
+            });
+            if (epHls) hlsMasterPath = epHls.url || epHls.allowedEmbedUrl;
+          } catch (_) {}
+        }
+      }
+
       const resPvPlay = client.post(
         '/page-views',
         { path: `/xem/${slug}`, device: 'desktop', event: 'play' },
@@ -82,10 +138,13 @@ export function runMovieDetailFlow(
       check(resView, { 'movie views 202': (r) => r.status === 202 });
 
       const sources: any[] = Array.isArray(movie?.sources) ? movie.sources : [];
-      const hlsSrc = sources.find(
-        (s) => typeof s?.allowedEmbedUrl === 'string' && s.allowedEmbedUrl.startsWith('/api/v1/hls/play/')
-      );
-      if (hlsSrc) hlsMasterPath = hlsSrc.allowedEmbedUrl;
+      if (!hlsMasterPath) {
+        const hlsSrc = sources.find((s) => {
+          const u = s?.url || s?.allowedEmbedUrl || '';
+          return typeof u === 'string' && u.startsWith('/api/v1/hls/play/');
+        });
+        if (hlsSrc) hlsMasterPath = hlsSrc.url || hlsSrc.allowedEmbedUrl;
+      }
 
       let subUrl: string | null = null;
       for (const s of sources) {

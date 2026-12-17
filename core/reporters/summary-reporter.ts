@@ -16,6 +16,7 @@ function formatSummaryLine(data: any, cfg: ResolvedConfig, htmlPath: string): st
   const errPct = ((m.http_req_failed?.values?.rate ?? 0) * 100).toFixed(2);
   const chkPct = ((m.checks?.values?.rate ?? 1) * 100).toFixed(2);
   const apiP95 = m['http_req_duration{kind:api}']?.values?.['p(95)'];
+  const apiP99 = m['http_req_duration{kind:api}']?.values?.['p(99)'];
   const allP95 = m.http_req_duration?.values?.['p(95)'];
   const beP95 = m.backend_app_dur?.values?.['p(95)'];
   const r429 = m.rate_limited_429?.values?.count ?? 0;
@@ -24,7 +25,7 @@ function formatSummaryLine(data: any, cfg: ResolvedConfig, htmlPath: string): st
     '',
     `==================== [${cfg.service} | env=${cfg.env} | profile=${cfg.profile}] ====================`,
     `Requests : ${reqs} (${rps} req/s) | Errors: ${errPct}% | Checks: ${chkPct}% | 429: ${r429}`,
-    `Latency  : API p95=${(apiP95 ?? allP95 ?? 0).toFixed(1)}ms | All p95=${(allP95 ?? 0).toFixed(1)}ms | Backend p95=${(beP95 ?? 0).toFixed(1)}ms`,
+    `Latency  : API p95=${(apiP95 ?? allP95 ?? 0).toFixed(1)}ms | API p99=${(apiP99 ?? 0).toFixed(1)}ms | Backend p95=${(beP95 ?? 0).toFixed(1)}ms`,
     `HTML     : ${htmlPath}`,
     '========================================================================================',
     '',
@@ -35,12 +36,13 @@ export function buildSummaryHandler(cfg: ResolvedConfig) {
   return function handleSummary(data: any): Record<string, string> {
     const now = new Date();
     const stamp = formatTimestampCompact(now);
+    const serviceDir = `reports/${cfg.service}`;
     const basePrefix = `${cfg.service}-${cfg.env}-${cfg.profile}`;
     const uniqueName = `${basePrefix}-${stamp}`;
 
-    const jsonPath = __ENV.SUMMARY_JSON_PATH || `reports/${uniqueName}-summary.json`;
-    const htmlPath = __ENV.SUMMARY_HTML_PATH || `reports/${uniqueName}-report.html`;
-    const latestHtmlPath = `reports/${basePrefix}-latest-report.html`;
+    const jsonPath = __ENV.SUMMARY_JSON_PATH || `${serviceDir}/${uniqueName}-summary.json`;
+    const htmlPath = __ENV.SUMMARY_HTML_PATH || `${serviceDir}/${uniqueName}-report.html`;
+    const latestHtmlPath = `${serviceDir}/${basePrefix}-latest-report.html`;
 
     const targetVUs = Math.max(...cfg.stages.map((s) => s.target || 0), 1);
 

@@ -28,7 +28,7 @@ flowchart TD
     Execution --> Teardown["teardown(): Dọn dẹp dữ liệu test (nếu có)"]
     Teardown --> Summary["handleSummary(): Tạo báo cáo cuối bài"]
     Summary --> OutConsole["Console Summary + Threshold Gate (Exit Code 0 / !=0)"]
-    Summary --> OutFiles["reports/<service>-<env>-<profile>.html & .json"]
+    Summary --> OutFiles["reports/<service>/<service>-<env>-<profile>.html & .json"]
     OutFiles --> CIArtifacts["GitHub Actions: Upload Artifacts (if: always)"]
 ```
 

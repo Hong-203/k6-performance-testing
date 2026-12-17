@@ -48,7 +48,7 @@ k6-performance-testing/
 ├── scripts/new-service.mjs           # CLI sinh service mới (hỗ trợ đọc OpenAPI JSON)
 ├── docs/                             # Bộ tài liệu kiến trúc, flow & hướng dẫn chi tiết
 ├── prompts/                          # Prompt mẫu để AI Agent onboard / update service
-├── reports/                          # Output HTML & JSON sau mỗi lần chạy (gitignored)
+├── reports/                          # Output HTML & JSON tách riêng theo từng service: reports/<service>/ (gitignored)
 ├── package.json
 └── tsconfig.json
 ```
@@ -95,7 +95,7 @@ k6 run -e ENV=staging -e PROFILE=smoke -e API_TOKEN="your_jwt_token" services/<s
 ```
 
 ### Bước 4: Xem kết quả & Giao diện Realtime
-- **Sau khi chạy xong**: Mở thư mục `reports/` để xem file HTML trực quan (`reports/<service>-<env>-<profile>-report.html`) và file JSON thô (`*-summary.json`).
+- **Sau khi chạy xong**: Mở thư mục `reports/<service>/` (ví dụ `reports/rapdem-movies-watch/`, `reports/rapdem-admin-movies/`) để xem file HTML trực quan (`reports/<service>/<service>-<env>-<profile>-<timestamp>-report.html`), bản mới nhất (`*-latest-report.html`), hoặc file JSON thô (`*-summary.json`). Nếu chạy nhiều mức VUs, có thể gộp thành 1 file tổng hợp bằng `node scripts/generate-suite-report.mjs` (hoặc `npm run report:rapdem:watch-suite`).
 - **Xem biểu đồ Realtime trong lúc đang chạy**:
   - **Windows CMD**:
     ```cmd
